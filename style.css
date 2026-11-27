@@ -164,11 +164,36 @@ code { transition: background-color .15s, color .15s; }
 .meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--faint); margin: 0; }
 .meta a { color: var(--ink); margin-left: 2ch; }
 .meta a:first-child { margin-left: 0; }
+.demo-actions { display: flex; align-items: center; gap: 16px; }
 .meta .demo-link {
-  display: inline-grid; place-items: center; min-height: 44px; padding: 0 16px; margin: 0;
-  border: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none;
+  --demo-accent: #1558f0;
+  --demo-text: #fff;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 8px 16px 8px 9px; margin: 0; border-radius: 6px;
+  background: var(--demo-accent); color: var(--demo-text);
+  font-weight: 700; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--demo-accent) 24%, transparent);
+  transition: box-shadow .2s, transform .2s;
 }
-.meta .demo-link:hover { background: var(--paper); color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .demo-link { --demo-accent: #5c8dff; --demo-text: #0b0c0e; }
+}
+:root[data-theme="dark"] .demo-link { --demo-accent: #5c8dff; --demo-text: #0b0c0e; }
+.demo-link:focus-visible { outline: 2px solid var(--demo-accent); }
+.demo-link:hover { box-shadow: 0 5px 18px color-mix(in srgb, var(--demo-accent) 48%, transparent); }
+.demo-link:active { box-shadow: none; }
+.demo-play {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.demo-play::before {
+  content: ""; margin-inline-start: 2px;
+  border-block: 5px solid transparent; border-inline-start: 8px solid currentColor;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .demo-link:hover { transform: translateY(-2px); }
+  .demo-link:active { transform: none; }
+}
 
 
 /* windows: terminal captures print line by line, screenshots wipe in */
