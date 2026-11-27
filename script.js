@@ -72,21 +72,6 @@
     }, 32);
   }
 
-  /* stats count up once the intro has played */
-  const counters = $$(".stats b[data-n]");
-  if (counters.length && !reduce) {
-    counters.forEach(b => { b.textContent = "0"; });
-    setTimeout(() => {
-      const t0 = performance.now();
-      const step = t => {
-        const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
-        counters.forEach(b => { b.textContent = Math.round(+b.dataset.n * e); });
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, 2400);
-  }
-
   /* copy buttons on install commands */
   $$("pre.cmd").forEach(pre => {
     const wrap = el("div", "cmdwrap");
@@ -131,7 +116,7 @@
   if (!reduce && "IntersectionObserver" in window) {
     const items = [
       ...$$(".group > header"), ...$$(".project > :not(ul):not(figure)"),
-      ...$$(".project li"), ...$$(".index li"), ...$$(".bottom"),
+      ...$$(".project li"), ...$$(".bottom"),
     ];
     items.forEach(n => {
       n.classList.add("rv");
@@ -192,14 +177,30 @@
     d.body.append(sl);
   }
   let queued = false;
+  function projectAtScroll() {
+    const focused = d.activeElement.closest(".project");
+    if (focused) {
+      const { top, bottom } = focused.getBoundingClientRect();
+      if (top < innerHeight && bottom > 0) return projects.indexOf(focused);
+    }
+    const anchor = d.getElementById(location.hash.slice(1))?.closest(".project");
+    let index = -1, rowTop = -Infinity;
+    projects.forEach((project, i) => {
+      const top = project.getBoundingClientRect().top;
+      if (top < innerHeight * 0.45 && (top > rowTop || (top === rowTop && project === anchor))) {
+        index = i;
+        rowTop = top;
+      }
+    });
+    return index;
+  }
   function update() {
     queued = false;
     const max = root.scrollHeight - innerHeight;
     const p = max > 0 ? Math.min(1, scrollY / max) : 0;
     bar.style.transform = `scaleX(${p})`;
     if (!sl) return;
-    let idx = -1;
-    projects.forEach((pr, i) => { if (pr.getBoundingClientRect().top < innerHeight * 0.45) idx = i; });
+    const idx = projectAtScroll();
     const link = idx < 0 ? null : $(".pn", projects[idx]);
     slWhere.textContent = link ? `${String(idx + 1).padStart(2, "0")}/${String(projects.length).padStart(2, "0")} ${link.dataset.t || link.textContent}` : "home";
     slPct.textContent = Math.round(p * 100) + "%";
@@ -208,9 +209,14 @@
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
+  d.addEventListener("focusin", queue);
+  d.addEventListener("toggle", queue, true);
   update();
 
-  const go = pr => pr.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  function go(project) {
+    $(".pn", project).focus({ preventScroll: true });
+    project.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
 
   /* footer: the weather where you are (it is overcast) */
   const bottom = $(".bottom");
@@ -269,7 +275,10 @@
   d.body.append(pal);
   const pin = $("input", pal), plist = $("ul", pal), hl = $(".hl", pal), prev = $(".pprev", pal), pcnt = $(".cnt", pal), ptip = $(".tip", pal);
   let items = [], psel = 0;
-  const jump = y => scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  const jump = y => {
+    if (d.activeElement.closest(".project")) d.activeElement.blur();
+    scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  };
   const recent = () => { try { return JSON.parse(localStorage.getItem("recent") || "[]"); } catch (e) { return []; } };
   const remember = id => { try { localStorage.setItem("recent", JSON.stringify([id, ...recent().filter(x => x !== id)].slice(0, 3))); } catch (e) {} };
   const copyText = t => navigator.clipboard.writeText(t).then(() => toast("install command copied"), () => toast("press ctrl + c on the command"));
@@ -396,10 +405,15 @@
     if (k === "?" && help) { help.open ? help.close() : help.showModal(); return; }
     if (d.querySelector("dialog[open]")) return;
     if (k === "t") toggleTheme();
-    else if (k === "g") scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    else if (k === "G") scrollTo({ top: root.scrollHeight, behavior: reduce ? "auto" : "smooth" });
-    else if (home && k === "j") { const n = projects.find(p => p.getBoundingClientRect().top > 40); n ? go(n) : scrollTo({ top: root.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
-    else if (home && k === "k") { const p = projects.filter(p => p.getBoundingClientRect().top < 8).pop(); p ? go(p) : scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); }
+    else if (k === "g") jump(0);
+    else if (k === "G") jump(root.scrollHeight);
+    else if (home && (k === "j" || k === "k")) {
+      const focused = projects.indexOf(d.activeElement.closest(".project"));
+      const current = focused >= 0 ? focused : scrollY > 0 ? projectAtScroll() : -1;
+      const next = projects[current + (k === "j" ? 1 : -1)];
+      if (next) go(next);
+      else jump(k === "j" ? root.scrollHeight : 0);
+    }
     else if (home && /^[1-9]$/.test(k) && projects[k - 1]) go(projects[k - 1]);
     else return;
     e.preventDefault();

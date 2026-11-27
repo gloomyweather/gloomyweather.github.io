@@ -20,8 +20,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=9">
-<script src="script.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script src="script.js?v=5" defer></script>
 <script src="demo.js?v=1" defer></script>
 </head>
 <body>
@@ -49,36 +49,32 @@
   </div>
   <p class="prompt" aria-hidden="true"><span style="--n:8">$ whoami</span></p>
   <h1><span class="type">gloomyweather</span><span class="cur" aria-hidden="true"></span></h1>
-  <p class="lead">small, quiet tools for the terminal and omarchy.</p>
-  <p class="more">each one does one thing and stays out of the way. most of them run on linux
-  and plug into <a href="https://omarchy.org">omarchy</a>: a hotkey, the launcher, the bar,
-  the current theme.</p>
-  <p class="stats"><span><b data-n="7">7</b> projects</span><span><b data-n="30">30</b> wallpapers</span><span><b data-n="1">1</b> font</span><span><b data-n="0">0</b> trackers</span></p>
+  <p class="lead">small, quiet tools for <a href="https://omarchy.org">omarchy</a>, the terminal and the web.</p>
 </section>
 
-<nav class="index" aria-label="projects">
-  <ol>
-    <li><a href="#computer-use"><span class="n">01</span><span class="name">computer-use</span><span class="tag">hands and eyes for ai agents on omarchy.</span></a></li>
-    <li><a href="#orpheus"><span class="n">02</span><span class="name">orpheus</span><span class="tag">endless generative ambient in the browser.</span></a></li>
-    <li><a href="#omarchy-gdrive"><span class="n">03</span><span class="name">omarchy-gdrive</span><span class="tag">google drive as a normal folder on omarchy.</span></a></li>
-    <li><a href="#todoterm"><span class="n">04</span><span class="name">todoterm</span><span class="tag">a minimalist task manager for the terminal.</span></a></li>
-    <li><a href="#jot"><span class="n">05</span><span class="name">jot</span><span class="tag">quick notes for the terminal.</span></a></li>
-    <li><a href="#ember"><span class="n">06</span><span class="name">ember</span><span class="tag">a black-and-white omarchy theme with one orange accent.</span></a></li>
-    <li><a href="#mono"><span class="n">07</span><span class="name">mono</span><span class="tag">a grayscale omarchy theme with real colors in the terminal.</span></a></li>
-  </ol>
-</nav>
-
-<div class="ticker" aria-hidden="true"><div><span>linux · omarchy · rust · shell · python · ai agents · hotkeys · themes · terminal · mit · gpl-3.0 · quiet by default · </span><span>linux · omarchy · rust · shell · python · ai agents · hotkeys · themes · terminal · mit · gpl-3.0 · quiet by default · </span></div></div>
-
 <section class="group" id="omarchy" aria-labelledby="omarchy-h">
-  <header><h2 id="omarchy-h">projects</h2><p>tools for omarchy and the browser.</p></header>
+  <header><h2 id="omarchy-h">projects</h2></header>
 
-  <article class="project" id="computer-use">
-    <h3><span class="n">01</span><a class="pn" href="https://github.com/gloomyweather/omarchy-computer-use">computer-use</a><span class="mark rot" aria-hidden="true">⌖</span></h3>
-    <p class="tagline">hands and eyes for ai agents on omarchy.</p>
-    <figure class="win">
-      <figcaption><span>claude code</span><span>super + ctrl + alt + p to pause</span></figcaption>
-      <pre class="tui" style="--lines:21" role="img" aria-label="a terminal session: omarchy-cu finds text on screen with ocr, clicks it, refuses to type into the agent's own terminal, reads the omarchy theme and pauses agent input">  ⌖ <span class="b">omarchy-cu</span><span class="m">  ·  mcp + cli</span>                       <span class="b">● claude is using your computer</span>
+  <div class="featured">
+    <article class="project" id="computer-use">
+      <h3><span class="n">01</span><a class="pn" href="https://github.com/gloomyweather/omarchy-computer-use">computer-use</a><span class="mark rot" aria-hidden="true">⌖</span></h3>
+      <p class="tagline">hands and eyes for ai agents on omarchy.</p>
+      <figure class="win">
+        <figcaption><span>omarchy-cu</span><span>mcp + cli</span></figcaption>
+        <pre class="tui feature-terminal" style="--lines:7"><code><span class="m">$ </span><span class="b">omarchy-cu find</span> \
+  "small, quiet tools"
+453  283  small, quiet tools
+
+<span class="m">$ </span><span class="b">omarchy-cu click-text</span> \
+  "omarchy-gdrive"
+clicked 'omarchy-gdrive' at 469 444</code></pre>
+      </figure>
+      <details class="project-details feature-details">
+        <summary>install &amp; details</summary>
+        <div class="detail-content">
+          <figure class="win">
+            <figcaption><span>claude code</span><span>super + ctrl + alt + p to pause</span></figcaption>
+            <pre class="tui" style="--lines:21" role="img" aria-label="a terminal session: omarchy-cu finds text on screen with ocr, clicks it, refuses to type into the agent's own terminal, reads the omarchy theme and pauses agent input">  ⌖ <span class="b">omarchy-cu</span><span class="m">  ·  mcp + cli</span>                       <span class="b">● claude is using your computer</span>
   <span class="m">────────────────────────────────────────────────────────────────────────────────</span>
  
   <span class="m">$ </span><span class="b">omarchy-cu find "small, quiet tools"</span>
@@ -99,82 +95,104 @@
  
   <span class="m">────────────────────────────────────────────────────────────────────────────────</span>
   <span class="b">find</span><span class="m"> text  </span><span class="b">click</span><span class="m">  </span><span class="b">type</span><span class="m">  </span><span class="b">key</span><span class="m">  </span><span class="b">ui</span><span class="m"> tree  </span><span class="b">launch</span><span class="m">  </span><span class="b">window</span><span class="m">  </span><span class="b">omarchy</span><span class="m">  </span><span class="b">ask</span><span class="m">  </span><span class="b">pause</span></pre>
-    </figure>
-    <ul>
-      <li>lets claude code, codex or any mcp agent use your desktop: screenshots, mouse, keyboard, on-screen text, windows, workspaces, apps.</li>
-      <li>clicks things by name: ocr in english and russian, and the accessibility tree of gtk, qt and chromium apps.</li>
-      <li>knows omarchy: ~400 system commands, the launcher's apps, native popups to ask you before guessing.</li>
-      <li>a frame in your theme color while the agent acts, and <code>super + ctrl + alt + p</code> stops it. no root, no ydotool.</li>
-    </ul>
-    <pre class="cmd">git clone https://github.com/gloomyweather/omarchy-computer-use \
+          </figure>
+          <ul>
+            <li>lets claude code, codex or any mcp agent use your desktop: screenshots, mouse, keyboard, on-screen text, windows, workspaces, apps.</li>
+            <li>clicks things by name: ocr in english and russian, and the accessibility tree of gtk, qt and chromium apps.</li>
+            <li>knows omarchy: ~400 system commands, the launcher's apps, native popups to ask you before guessing.</li>
+            <li>a frame in your theme color while the agent acts, and <code>super + ctrl + alt + p</code> stops it. no root, no ydotool.</li>
+          </ul>
+          <pre class="cmd">git clone https://github.com/gloomyweather/omarchy-computer-use \
   ~/.local/share/omarchy-computer-use
 ~/.local/share/omarchy-computer-use/install.sh --keybind</pre>
-    <p class="meta"><span>python · mit · 0.2.1</span><span><a href="https://github.com/gloomyweather/omarchy-computer-use">source</a></span></p>
-  </article>
+          <p class="meta"><span>python · mit · 0.2.1</span><span><a href="https://github.com/gloomyweather/omarchy-computer-use">source</a></span></p>
+        </div>
+      </details>
+    </article>
 
-  <article class="project" id="orpheus">
-    <h3 id="web"><span class="n">02</span><a class="pn" href="orpheus/">orpheus</a><span class="mark pulse" aria-hidden="true">∿</span></h3>
-    <p class="tagline">endless generative ambient in the browser.</p>
-    <figure class="win">
-      <figcaption><span>orpheus</span><span>the lyre plays along</span></figcaption>
-      <img class="shot" src="orpheus.webp?v=2" width="1424" height="802" loading="lazy" decoding="async" alt="orpheus in dark mode: a play button, mood presets grouped by purpose, four big knobs and an ascii lyre whose strings follow the chord that is playing">
-    </figure>
-    <ul>
-      <li>a pad, sparse notes, noise and rain, all synthesized live with web audio. no samples, no loops, never the same twice.</li>
-      <li>eighteen moods for focus, sleep and rest, four big knobs, and every parameter one click away.</li>
-      <li>slow harmony, an open low register, a soft top end: easy to ignore, easy to listen to.</li>
-      <li>an ascii lyre that plays along, a scrolling score, a landscape for each mood. a sleep timer fades the sound and the screen together.</li>
-      <li>everything runs in your browser; nothing is sent anywhere.</li>
-    </ul>
-    <p class="meta">
-      <span>html · js · web audio</span>
-      <span class="demo-actions">
-        <a href="https://github.com/gloomyweather/orpheus">source</a>
-        <a class="demo-link" href="orpheus/"><span class="demo-play" aria-hidden="true"></span>try orpheus</a>
-      </span>
-    </p>
-  </article>
+    <article class="project" id="orpheus">
+      <h3 id="web"><span class="n">02</span><a class="pn" href="orpheus/">orpheus</a><span class="mark pulse" aria-hidden="true">∿</span></h3>
+      <p class="tagline">endless generative ambient in the browser.</p>
+      <figure class="win">
+        <figcaption><span>orpheus</span><span>the lyre plays along</span></figcaption>
+        <img class="shot" src="orpheus.webp?v=2" width="1424" height="802" loading="lazy" decoding="async" alt="orpheus in dark mode: a play button, mood presets grouped by purpose, four big knobs and an ascii lyre whose strings follow the chord that is playing">
+      </figure>
+      <p class="meta feature-actions">
+        <span class="demo-actions">
+          <a href="https://github.com/gloomyweather/orpheus">source</a>
+          <a class="demo-link" href="orpheus/"><span class="demo-play" aria-hidden="true"></span>try orpheus</a>
+        </span>
+      </p>
+      <details class="project-details">
+        <summary>details</summary>
+        <div class="detail-content">
+          <ul>
+            <li>a pad, sparse notes, noise and rain, all synthesized live with web audio. no samples, no loops, never the same twice.</li>
+            <li>eighteen moods for focus, sleep and rest, four big knobs, and every parameter one click away.</li>
+            <li>slow harmony, an open low register, a soft top end: easy to ignore, easy to listen to.</li>
+            <li>an ascii lyre that plays along, a scrolling score, a landscape for each mood. a sleep timer fades the sound and the screen together.</li>
+            <li>everything runs in your browser; nothing is sent anywhere.</li>
+          </ul>
+          <p class="meta">html · js · web audio</p>
+        </div>
+      </details>
+    </article>
+  </div>
 
-  <article class="project" id="omarchy-gdrive">
-    <h3><span class="n">03</span><a class="pn" href="https://github.com/gloomyweather/omarchy-gdrive-app">omarchy-gdrive</a></h3>
-    <p class="tagline">google drive as a normal folder on omarchy.</p>
-    <ul>
-      <li>open, edit and save drive files from files, the terminal or any app. built on <a href="https://rclone.org/">rclone</a>.</li>
-      <li>bookmarks in files, right-click to open in google drive or make available offline, a drive icon in the bar, an entry in the omarchy menu.</li>
-      <li><code>super + ctrl + g</code> opens drive.</li>
-      <li>runs only on your computer and talks only to google. needs omarchy 4 and your own google key (about ten minutes, once).</li>
-    </ul>
-    <pre class="cmd">git clone https://github.com/gloomyweather/omarchy-gdrive-app.git \
+  <div class="catalog">
+    <article class="project catalog-row" id="omarchy-gdrive">
+      <h3><span class="n">03</span><a class="pn" href="https://github.com/gloomyweather/omarchy-gdrive-app">omarchy-gdrive</a></h3>
+      <p class="tagline">google drive as a normal folder on omarchy.</p>
+      <details class="project-details">
+        <summary>install &amp; details</summary>
+        <div class="detail-content">
+          <ul>
+            <li>open, edit and save drive files from files, the terminal or any app. built on <a href="https://rclone.org/">rclone</a>.</li>
+            <li>bookmarks in files, right-click to open in google drive or make available offline, a drive icon in the bar, an entry in the omarchy menu.</li>
+            <li><code>super + ctrl + g</code> opens drive.</li>
+            <li>runs only on your computer and talks only to google. needs omarchy 4 and your own google key (about ten minutes, once).</li>
+          </ul>
+          <pre class="cmd">git clone https://github.com/gloomyweather/omarchy-gdrive-app.git \
   ~/.local/src/omarchy-gdrive
 ~/.local/src/omarchy-gdrive/install.sh</pre>
-    <p class="meta"><span>shell · mit</span><span><a href="https://gloomyweather.github.io/omarchy-gdrive-app/">site</a><a href="https://github.com/gloomyweather/omarchy-gdrive-app">source</a></span></p>
-  </article>
+          <p class="meta"><span>shell · mit</span><span><a href="https://gloomyweather.github.io/omarchy-gdrive-app/">site</a><a href="https://github.com/gloomyweather/omarchy-gdrive-app">source</a></span></p>
+        </div>
+      </details>
+    </article>
 
-  <article class="project" id="todoterm">
-    <h3><span class="n">04</span><a class="pn" href="https://github.com/gloomyweather/todoterm">todoterm</a><span class="mark bob" aria-hidden="true">૮ ˶ᵔ ᵕ ᵔ˶ ა</span></h3>
-    <p class="tagline">a minimalist task manager for the terminal.</p>
-    <figure class="win">
-      <figcaption><span>todoterm</span><span>super + alt + t</span></figcaption>
-      <pre class="tui" style="--lines:13" role="img" aria-label="todoterm: a list of eight tasks with priorities and due dates, one selected"><span class="ln"> <span class="b"> ~ todo list ~</span>  (=^<span class="g">･</span>ω<span class="g">･</span>^=)                                                     <span class="cnt">2</span>/8</span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!!</span> <span class="tx">finish the jot readme</span>                                             today</span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!</span> <span class="tx">reply to the landlord about the heater</span>                          <span class="m">tomorrow</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!</span> <span class="tx">renew library books</span>                                                   <span class="m">wed</span></span><span class="ln t sel"><span class="gut"> › </span><span class="box m">[ ] </span><span class="tx">book a dentist appointment</span>                                              <span class="m">fri</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">try the new omarchy theme</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">read chapter 16 of the rust book</span>                                     <span class="m">nov 03</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="b">!!</span> <span class="tx">back up dotfiles</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="tx">buy coffee beans</span></span><span class="ln"> </span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln"> <span class="b"> a</span><span class="m"> add </span><span class="b"> spc</span><span class="m"> done </span><span class="b"> e</span><span class="m"> edit </span><span class="b"> d</span><span class="m"> delete </span><span class="b"> u</span><span class="m"> undo </span><span class="b"> /</span><span class="m"> filter </span><span class="b"> J/K</span><span class="m"> move </span><span class="b"> p</span><span class="m"> priority </span><span class="b"> ?</span><span class="m"> help</span></span></pre>
-    </figure>
-    <ul>
-      <li>one window, one list. vim-like keys, priorities and due dates right in the text: <code>buy milk !! @fri</code>.</li>
-      <li><code>super + alt + t</code> opens it in a floating window, or focuses it if it's already open.</li>
-      <li>follows the current omarchy theme and repaints live when you switch themes.</li>
-      <li>saves after every change, atomically. a broken <code>todo.json</code> is never overwritten.</li>
-    </ul>
-    <pre class="cmd">git clone https://github.com/gloomyweather/todoterm
+    <article class="project catalog-row" id="todoterm">
+      <h3><span class="n">04</span><a class="pn" href="https://github.com/gloomyweather/todoterm">todoterm</a><span class="mark bob" aria-hidden="true">૮ ˶ᵔ ᵕ ᵔ˶ ა</span></h3>
+      <p class="tagline">a minimalist task manager for the terminal.</p>
+      <details class="project-details">
+        <summary>demo &amp; details</summary>
+        <div class="detail-content">
+          <figure class="win">
+            <figcaption><span>todoterm</span><span>super + alt + t</span></figcaption>
+            <pre class="tui" style="--lines:13" role="img" aria-label="todoterm: a list of eight tasks with priorities and due dates, one selected"><span class="ln"> <span class="b"> ~ todo list ~</span>  (=^<span class="g">･</span>ω<span class="g">･</span>^=)                                                     <span class="cnt">2</span>/8</span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!!</span> <span class="tx">finish the jot readme</span>                                             today</span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!</span> <span class="tx">reply to the landlord about the heater</span>                          <span class="m">tomorrow</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!</span> <span class="tx">renew library books</span>                                                   <span class="m">wed</span></span><span class="ln t sel"><span class="gut"> › </span><span class="box m">[ ] </span><span class="tx">book a dentist appointment</span>                                              <span class="m">fri</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">try the new omarchy theme</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">read chapter 16 of the rust book</span>                                     <span class="m">nov 03</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="b">!!</span> <span class="tx">back up dotfiles</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="tx">buy coffee beans</span></span><span class="ln"> </span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln"> <span class="b"> a</span><span class="m"> add </span><span class="b"> spc</span><span class="m"> done </span><span class="b"> e</span><span class="m"> edit </span><span class="b"> d</span><span class="m"> delete </span><span class="b"> u</span><span class="m"> undo </span><span class="b"> /</span><span class="m"> filter </span><span class="b"> J/K</span><span class="m"> move </span><span class="b"> p</span><span class="m"> priority </span><span class="b"> ?</span><span class="m"> help</span></span></pre>
+          </figure>
+          <ul>
+            <li>one window, one list. vim-like keys, priorities and due dates right in the text: <code>buy milk !! @fri</code>.</li>
+            <li><code>super + alt + t</code> opens it in a floating window, or focuses it if it's already open.</li>
+            <li>follows the current omarchy theme and repaints live when you switch themes.</li>
+            <li>saves after every change, atomically. a broken <code>todo.json</code> is never overwritten.</li>
+          </ul>
+          <pre class="cmd">git clone https://github.com/gloomyweather/todoterm
 cd todoterm
 contrib/omarchy/install.sh</pre>
-    <p class="meta"><span>rust · gpl-3.0 · 0.2.0</span><span><a href="https://github.com/gloomyweather/todoterm">source</a></span></p>
-  </article>
+          <p class="meta"><span>rust · gpl-3.0 · 0.2.0</span><span><a href="https://github.com/gloomyweather/todoterm">source</a></span></p>
+        </div>
+      </details>
+    </article>
 
-  <article class="project" id="jot">
-    <h3><span class="n">05</span><a class="pn" href="https://github.com/gloomyweather/jot">jot</a><span class="mark rot" aria-hidden="true">◆</span></h3>
-    <p class="tagline">quick notes for the terminal.</p>
-    <figure class="win">
-      <figcaption><span>jot</span><span>super + alt + n</span></figcaption>
-      <pre class="tui" style="--lines:21" role="img" aria-label="jot: a list of five notes on the left, the selected note rendered on the right">  ◆ <span class="b">jot</span><span class="m">  ·  5 notes</span>                                                        <span class="m">~/Notes</span>
+    <article class="project catalog-row" id="jot">
+      <h3><span class="n">05</span><a class="pn" href="https://github.com/gloomyweather/jot">jot</a><span class="mark rot" aria-hidden="true">◆</span></h3>
+      <p class="tagline">quick notes for the terminal.</p>
+      <details class="project-details">
+        <summary>demo &amp; details</summary>
+        <div class="detail-content">
+          <figure class="win">
+            <figcaption><span>jot</span><span>super + alt + n</span></figcaption>
+            <pre class="tui" style="--lines:21" role="img" aria-label="jot: a list of five notes on the left, the selected note rendered on the right">  ◆ <span class="b">jot</span><span class="m">  ·  5 notes</span>                                                        <span class="m">~/Notes</span>
   <span class="m">────────────────────────────────────────────────────────────────────────────────</span>
 
   <span class="m">/ search</span>                       <span class="m">│</span>   <span class="m">edited 3d ago · 52 words · </span>pinned
@@ -195,54 +213,67 @@ contrib/omarchy/install.sh</pre>
     <span class="m">small things i forget</span>        <span class="m">│</span>
 
   n<span class="m"> new   </span>⏎<span class="m"> edit   </span>/<span class="m"> search   </span>p<span class="m"> pin   </span>d<span class="m"> delete   </span>y<span class="m"> copy   </span>e<span class="m"> nvim   </span>q<span class="m"> quit   </span>?<span class="m"> help</span></pre>
-    </figure>
-    <ul>
-      <li>a list on the left, the rendered note on the right, an editor one key away.</li>
-      <li>notes are plain markdown files in <code>~/Notes</code>, one file per note. edit them with anything, sync them with anything.</li>
-      <li><code>super + alt + n</code> opens notes. <code>super + ctrl + alt + n</code> opens a quick note; <code>esc</code> saves and closes it.</li>
-      <li>floats and follows the current omarchy theme live. <code>jot add "buy milk"</code> saves a note without opening anything.</li>
-    </ul>
-    <pre class="cmd">git clone https://github.com/gloomyweather/jot
+          </figure>
+          <ul>
+            <li>a list on the left, the rendered note on the right, an editor one key away.</li>
+            <li>notes are plain markdown files in <code>~/Notes</code>, one file per note. edit them with anything, sync them with anything.</li>
+            <li><code>super + alt + n</code> opens notes. <code>super + ctrl + alt + n</code> opens a quick note; <code>esc</code> saves and closes it.</li>
+            <li>floats and follows the current omarchy theme live. <code>jot add "buy milk"</code> saves a note without opening anything.</li>
+          </ul>
+          <pre class="cmd">git clone https://github.com/gloomyweather/jot
 cd jot
 contrib/omarchy/install.sh</pre>
-    <p class="meta"><span>rust · gpl-3.0 · 0.1.0</span><span><a href="https://github.com/gloomyweather/jot">source</a></span></p>
-  </article>
+          <p class="meta"><span>rust · gpl-3.0 · 0.1.0</span><span><a href="https://github.com/gloomyweather/jot">source</a></span></p>
+        </div>
+      </details>
+    </article>
 
-  <article class="project" id="ember">
-    <h3><span class="n">06</span><a class="pn" href="https://github.com/gloomyweather/omarchy-ember-theme">ember</a><span class="mark rot" aria-hidden="true">◐</span></h3>
-    <p class="tagline">a black-and-white omarchy theme with one orange accent.</p>
-    <figure class="win">
-      <figcaption><span>ember · ember-light</span><span>4 of 24 wallpapers</span></figcaption>
-      <img class="shot" src="ember.webp" width="1424" height="802" loading="lazy" decoding="async" alt="four ember wallpapers: a plutarch quote over an orange glow and a striped half-sun on black, a giant orange ampersand and thin orange rings on white">
-    </figure>
-    <ul>
-      <li>pure black, pure white and <code>#d97757</code>. window borders, the bar and the keywords in your editor all burn the same quiet orange.</li>
-      <li>a dark and a light version. switch between them like any omarchy theme.</li>
-      <li>twelve wallpapers each: a soft glow, thin rings, a striped sun, a lora ampersand, a few quiet quotes. drawn by a script, not downloaded.</li>
-      <li>an orange boot and unlock logo to match.</li>
-    </ul>
-    <pre class="cmd">omarchy theme install https://github.com/gloomyweather/omarchy-ember-theme
+    <article class="project catalog-row" id="ember">
+      <h3><span class="n">06</span><a class="pn" href="https://github.com/gloomyweather/omarchy-ember-theme">ember</a><span class="mark rot" aria-hidden="true">◐</span></h3>
+      <p class="tagline">a black-and-white omarchy theme with one orange accent.</p>
+      <details class="project-details">
+        <summary>preview &amp; details</summary>
+        <div class="detail-content">
+          <figure class="win">
+            <figcaption><span>ember · ember-light</span><span>4 of 24 wallpapers</span></figcaption>
+            <img class="shot" src="ember.webp" width="1424" height="802" loading="lazy" decoding="async" alt="four ember wallpapers: a plutarch quote over an orange glow and a striped half-sun on black, a giant orange ampersand and thin orange rings on white">
+          </figure>
+          <ul>
+            <li>pure black, pure white and <code>#d97757</code>. window borders, the bar and the keywords in your editor all burn the same quiet orange.</li>
+            <li>a dark and a light version. switch between them like any omarchy theme.</li>
+            <li>twelve wallpapers each: a soft glow, thin rings, a striped sun, a lora ampersand, a few quiet quotes. drawn by a script, not downloaded.</li>
+            <li>an orange boot and unlock logo to match.</li>
+          </ul>
+          <pre class="cmd">omarchy theme install https://github.com/gloomyweather/omarchy-ember-theme
 omarchy theme install https://github.com/gloomyweather/omarchy-ember-light-theme
 omarchy theme set ember</pre>
-    <p class="meta"><span>theme · mit</span><span><a href="https://github.com/gloomyweather/omarchy-ember-theme">dark</a><a href="https://github.com/gloomyweather/omarchy-ember-light-theme">light</a></span></p>
-  </article>
-  <article class="project" id="mono">
-    <h3><span class="n">07</span><a class="pn" href="https://github.com/gloomyweather/omarchy-mono-theme">mono</a><span class="mark pulse" aria-hidden="true">▒</span></h3>
-    <p class="tagline">a grayscale omarchy theme with real colors in the terminal.</p>
-    <figure class="win">
-      <figcaption><span>mono</span><span>neovim and foot on the contours wallpaper</span></figcaption>
-      <img class="shot" src="mono.webp?v=2" width="1424" height="801" loading="lazy" decoding="async" alt="a graphite desktop with gray topographic lines: neovim with python code in pink, green, blue and purple, and a terminal with fastfetch, a colored file list and a git log">
-    </figure>
-    <ul>
-      <li>the desktop is graphite and gray: window borders, the bar, menus, notifications, the lock screen. alerts show in white instead of red.</li>
-      <li>the terminal and neovim keep a real palette, carbonfox, with a proper yellow. code and diffs read the way they should.</li>
-      <li>six wallpapers: a soft glow, thin rings, a fading grid, contour lines, a horizon, plain grain. drawn by a script, not downloaded.</li>
-      <li>a light gray boot and unlock logo to match.</li>
-    </ul>
-    <pre class="cmd">omarchy theme install https://github.com/gloomyweather/omarchy-mono-theme
+          <p class="meta"><span>theme · mit</span><span><a href="https://github.com/gloomyweather/omarchy-ember-theme">dark</a><a href="https://github.com/gloomyweather/omarchy-ember-light-theme">light</a></span></p>
+        </div>
+      </details>
+    </article>
+    <article class="project catalog-row" id="mono">
+      <h3><span class="n">07</span><a class="pn" href="https://github.com/gloomyweather/omarchy-mono-theme">mono</a><span class="mark pulse" aria-hidden="true">▒</span></h3>
+      <p class="tagline">a grayscale omarchy theme with real colors in the terminal.</p>
+      <details class="project-details">
+        <summary>preview &amp; details</summary>
+        <div class="detail-content">
+          <figure class="win">
+            <figcaption><span>mono</span><span>neovim and foot on the contours wallpaper</span></figcaption>
+            <img class="shot" src="mono.webp?v=2" width="1424" height="801" loading="lazy" decoding="async" alt="a graphite desktop with gray topographic lines: neovim with python code in pink, green, blue and purple, and a terminal with fastfetch, a colored file list and a git log">
+          </figure>
+          <ul>
+            <li>the desktop is graphite and gray: window borders, the bar, menus, notifications, the lock screen. alerts show in white instead of red.</li>
+            <li>the terminal and neovim keep a real palette, carbonfox, with a proper yellow. code and diffs read the way they should.</li>
+            <li>six wallpapers: a soft glow, thin rings, a fading grid, contour lines, a horizon, plain grain. drawn by a script, not downloaded.</li>
+            <li>a light gray boot and unlock logo to match.</li>
+          </ul>
+          <pre class="cmd">omarchy theme install https://github.com/gloomyweather/omarchy-mono-theme
 omarchy theme set mono</pre>
-    <p class="meta"><span>theme · mit</span><span><a href="https://github.com/gloomyweather/omarchy-mono-theme">source</a></span></p>
-  </article>
+          <p class="meta"><span>theme · mit</span><span><a href="https://github.com/gloomyweather/omarchy-mono-theme">source</a></span></p>
+        </div>
+      </details>
+    </article>
+  </div>
 </section>
 </main>
 
