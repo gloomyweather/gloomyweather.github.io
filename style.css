@@ -237,10 +237,6 @@ code { transition: background-color .15s, color .15s; }
 .sl .hint { opacity: .8; }
 .sl .pct { padding-right: 2ch; min-width: 6ch; text-align: right; }
 
-/* ascii rain */
-.rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80; pointer-events: none; opacity: 0; transition: opacity .9s; }
-.rain.on { opacity: 1; }
-
 /* dialogs: help and screenshot viewer */
 dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--ink); padding: 0; max-width: calc(100vw - 32px); font: inherit; }
 dialog::backdrop { background: color-mix(in srgb, var(--paper) 78%, transparent); backdrop-filter: blur(3px); }
@@ -334,7 +330,7 @@ p, li { text-wrap: pretty; }
 }
 
 @media print {
-  .progress, .sl, .rain, .sky, .mesh, .grain, .ticker, .copy, .theme, .toast, .skip, .top nav button { display: none !important; }
+  .progress, .sl, .sky, .mesh, .grain, .ticker, .copy, .theme, .toast, .skip, .top nav button { display: none !important; }
   .rv, .rvw .tui, .rvw .shot { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   html, body { background: #fff; color: #000; }
 }

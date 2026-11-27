@@ -133,10 +133,6 @@
     b.addEventListener("click", () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.showModal(); });
   });
 
-  /* tab title notices when you leave */
-  const title = d.title;
-  d.addEventListener("visibilitychange", () => { d.title = d.hidden ? "still raining · " + title : title; });
-
   addEventListener("gw:toast", e => toast(e.detail));
 
   /* reveal on scroll */
@@ -223,63 +219,6 @@
 
   const go = pr => pr.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 
-  /* ascii rain: always on at load (calmer for reduced motion), drops splash */
-  const cv = el("canvas", "rain");
-  cv.setAttribute("aria-hidden", "true");
-  d.body.append(cv);
-  const ctx = cv.getContext("2d");
-  const FS = 14, COL = FS * 1.2;
-  let drops = [], splashes = [], raining = false, raf = 0, last = 0, W = 0, H = 0, stopTimer, wind = 0.35, windT = 0.35, rainBtn = null;
-  const spawn = init => ({ x: Math.floor(Math.random() * (W / COL + 6)) * COL - 3 * COL, y: init ? Math.random() * H : -Math.random() * H * 0.4, v: 6 + Math.random() * 7, len: 3 + ((Math.random() * 6) | 0), hit: false });
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = `${FS}px "JetBrains Mono", monospace`;
-    const n = Math.round(W / COL * 0.55);
-    while (drops.length < n) drops.push(spawn(true));
-    drops.length = n;
-  }
-  function frame(t) {
-    const dt = Math.min(48, t - last) / 16.67 * (reduce ? 0.35 : 1); last = t;
-    wind += (windT - wind) * 0.04 * dt;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = getComputedStyle(root).getPropertyValue("--ink").trim() || "#000";
-    const slant = wind * 0.5, ch = Math.abs(wind) > 0.45 ? (wind > 0 ? "\\" : "/") : "|";
-    for (const dr of drops) {
-      for (let k = 0; k < dr.len; k++) { ctx.globalAlpha = 0.34 * (1 - k / dr.len); ctx.fillText(ch, dr.x - k * FS * slant, dr.y - k * FS); }
-      dr.y += dr.v * dt; dr.x += dr.v * slant * dt;
-      if (!dr.hit && dr.y > H - 6) { dr.hit = true; splashes.push({ x: dr.x, age: 0 }); }
-      if (dr.y - dr.len * FS > H) Object.assign(dr, spawn(false));
-    }
-    for (let i = splashes.length - 1; i >= 0; i--) {
-      const sp = splashes[i]; sp.age += dt;
-      if (sp.age > 22) { splashes.splice(i, 1); continue; }
-      ctx.globalAlpha = 0.5 * (1 - sp.age / 22);
-      ctx.fillText(sp.age < 7 ? "." : sp.age < 14 ? "o" : "°", sp.x, H - 4);
-      if (sp.age > 5) { ctx.fillText("·", sp.x - 9 - sp.age * 0.5, H - 4); ctx.fillText("·", sp.x + 9 + sp.age * 0.5, H - 4); }
-    }
-    ctx.globalAlpha = 1;
-    raf = requestAnimationFrame(frame);
-  }
-  function setRain(on, save) {
-    raining = on;
-    clearTimeout(stopTimer);
-    if (rainBtn) { rainBtn.textContent = on ? "rain ✓" : "rain"; rainBtn.setAttribute("aria-pressed", on); }
-    if (on) { size(); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); cv.classList.add("on"); }
-    else { cv.classList.remove("on"); stopTimer = setTimeout(() => cancelAnimationFrame(raf), 1000); }
-  }
-  const toggleRain = () => { setRain(!raining, true); toast(raining ? "rain: on" : "rain: off"); };
-  addEventListener("resize", () => { if (raining) size(); });
-  if (nav) {
-    rainBtn = el("button", "theme", "rain");
-    rainBtn.type = "button";
-    rainBtn.addEventListener("click", toggleRain);
-    nav.insertBefore(rainBtn, themeBtn);
-  }
-  setRain(true, false);
-
   /* footer: the weather where you are (it is overcast) */
   const bottom = $(".bottom");
   if (bottom) {
@@ -354,9 +293,8 @@
     });
     c.push({ id: "clawd", search: true, label: "say hi to clawd", hint: "hi", kw: "claude clawd mascot crab", desc: "a small visitor", run: clawd });
     c.push({ id: "theme", group: "actions", label: "switch to " + (isDark() ? "light" : "dark") + " theme", hint: "t", desc: "the page keeps your choice", run: () => toggleTheme() });
-    c.push({ id: "rain", group: "actions", label: (raining ? "stop" : "start") + " the rain", hint: "r", desc: "ascii rain, off until you reload", run: toggleRain });
     c.push({ id: "random", group: "actions", label: "surprise me", hint: "random", kw: "random lucky", desc: "jumps to a random project", run: () => go(projects[(Math.random() * projects.length) | 0]) });
-    c.push({ id: "weather", group: "actions", label: "check the weather", hint: "wx", kw: "wx forecast", desc: "outside, probably", run: () => toast(`overcast, ${6 + new Date().getHours() % 5}°c${raining ? ", light rain" : ""}`) });
+    c.push({ id: "weather", group: "actions", label: "check the weather", hint: "wx", kw: "wx forecast", desc: "outside, probably", run: () => toast(`overcast, ${6 + new Date().getHours() % 5}°c`) });
     c.push({ id: "top", group: "actions", label: "scroll to top", hint: "g", run: () => jump(0), desc: "back to the beginning" });
     c.push({ id: "bottom", group: "actions", label: "scroll to bottom", hint: "G", run: () => jump(root.scrollHeight), desc: "to the footer" });
     if (help) c.push({ id: "keys", group: "actions", label: "show keys", hint: "?", desc: "every shortcut on one page", run: () => help.showModal() });
@@ -401,7 +339,7 @@
       li.addEventListener("click", () => run(i));
       return li;
     }));
-    if (!items.length) { const li = el("li", "none", "nothing here. try: theme, rain, jot"); plist.append(li); }
+    if (!items.length) { const li = el("li", "none", "nothing here. try: theme, jot"); plist.append(li); }
     pcnt.textContent = q ? items.length + (items.length === 1 ? " match" : " matches") : "";
     hl.style.transition = "none";
     mark();
@@ -428,7 +366,7 @@
     sb.type = "button";
     sb.setAttribute("aria-label", "open search and commands");
     sb.addEventListener("click", openPalette);
-    nav.insertBefore(sb, rainBtn || themeBtn);
+    nav.insertBefore(sb, themeBtn);
   }
   pin.addEventListener("input", () => { psel = 0; render(false); });
   pin.addEventListener("keydown", e => {
@@ -464,7 +402,6 @@
     if (k === "?" && help) { help.open ? help.close() : help.showModal(); return; }
     if (d.querySelector("dialog[open]")) return;
     if (k === "t") toggleTheme();
-    else if (k === "r") toggleRain();
     else if (k === "g") scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     else if (k === "G") scrollTo({ top: root.scrollHeight, behavior: reduce ? "auto" : "smooth" });
     else if (home && k === "j") { const n = projects.find(p => p.getBoundingClientRect().top > 40); n ? go(n) : scrollTo({ top: root.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
@@ -478,5 +415,5 @@
   const path = $("#path");
   if (path) { path.textContent = `cd: no such file or directory: ${decodeURIComponent(location.pathname)}`; path.hidden = false; }
 
-  console.log("%cgloomyweather", "font-family:monospace;font-weight:bold;font-size:14px", "\npress ? for keys. press r for rain.");
+  console.log("%cgloomyweather", "font-family:monospace;font-weight:bold;font-size:14px", "\npress ? for keys.");
 })();
