@@ -169,7 +169,7 @@ code { transition: background-color .15s, color .15s; }
   --demo-accent: #1558f0;
   --demo-text: #fff;
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
-  padding: 8px 16px 8px 9px; margin: 0; border-radius: 6px;
+  padding: 8px 16px 8px 9px; margin: 0;
   background: var(--demo-accent); color: var(--demo-text);
   font-weight: 700; text-decoration: none; white-space: nowrap;
   box-shadow: 0 3px 12px color-mix(in srgb, var(--demo-accent) 24%, transparent);
@@ -183,7 +183,7 @@ code { transition: background-color .15s, color .15s; }
 .demo-link:hover { box-shadow: 0 5px 18px color-mix(in srgb, var(--demo-accent) 48%, transparent); }
 .demo-link:active { box-shadow: none; }
 .demo-play {
-  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; width: 28px; height: 28px;
   background: color-mix(in srgb, currentColor 18%, transparent);
 }
 .demo-play::before {
