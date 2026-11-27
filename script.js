@@ -72,14 +72,6 @@
     }, 32);
   }
 
-  /* project names decode when they scroll into view */
-  $$(".project h3").forEach(h => {
-    const t = Array.from(h.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
-    if (!t) return;
-    const sp = el("span", "pn", t.textContent);
-    t.replaceWith(sp);
-  });
-
   /* stats count up once the intro has played */
   const counters = $$(".stats b[data-n]");
   if (counters.length && !reduce) {
@@ -208,7 +200,8 @@
     if (!sl) return;
     let idx = -1;
     projects.forEach((pr, i) => { if (pr.getBoundingClientRect().top < innerHeight * 0.45) idx = i; });
-    slWhere.textContent = idx < 0 ? "home" : `${String(idx + 1).padStart(2, "0")}/${String(projects.length).padStart(2, "0")} ${$("h3", projects[idx]).childNodes[1].textContent}`;
+    const link = idx < 0 ? null : $(".pn", projects[idx]);
+    slWhere.textContent = link ? `${String(idx + 1).padStart(2, "0")}/${String(projects.length).padStart(2, "0")} ${link.dataset.t || link.textContent}` : "home";
     slPct.textContent = Math.round(p * 100) + "%";
     sl.classList.toggle("show", scrollY > 240);
   }
@@ -283,12 +276,13 @@
   const commands = () => {
     const c = [];
     projects.forEach((p, i) => {
-      const name = $(".pn", p).textContent, tag = $(".tagline", p).textContent, cmd = $("pre.cmd", p), src = $(".meta a:last-child", p), shot = $(".zoombtn", p);
+      const src = $(".pn", p);
+      const name = src.dataset.t || src.textContent, tag = $(".tagline", p).textContent, cmd = $("pre.cmd", p), shot = $(".zoombtn", p);
       const code = cmd ? cmd.textContent.trim() : "";
       c.push({ id: "go:" + name, group: "projects", label: "go to " + name, hint: String(i + 1), kw: tag, desc: tag, code, run: () => go(p) });
       if (cmd) c.push({ id: "copy:" + name, search: true, label: "copy install command: " + name, hint: "copy", desc: "copies the install commands to your clipboard", code, run: () => copyText(code) });
-      const app = src && src.textContent.trim() === "open";
-      if (src) c.push({ id: "src:" + name, search: true, label: (app ? "open app: " : "open source: ") + name, hint: app ? "app" : "github", desc: src.href.replace("https://", ""), run: () => app ? (location.href = src.href) : open(src.href, "_blank", "noopener") });
+      const app = src.origin === location.origin;
+      c.push({ id: "src:" + name, search: true, label: (app ? "open app: " : "open source: ") + name, hint: app ? "app" : "github", desc: src.href.replace("https://", ""), run: () => app ? (location.href = src.href) : open(src.href, "_blank", "noopener") });
       if (shot) c.push({ id: "shot:" + name, search: true, label: "view screenshot: " + name, hint: "view", desc: "opens it full size", run: () => shot.click() });
     });
     c.push({ id: "clawd", search: true, label: "say hi to clawd", hint: "hi", kw: "claude clawd mascot crab", desc: "a small visitor", run: clawd });

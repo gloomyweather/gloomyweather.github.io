@@ -140,6 +140,8 @@ code { transition: background-color .15s, color .15s; }
 .project { padding-top: 56px; scroll-margin-top: 24px; }
 .project h3 { width: fit-content; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; margin: 0 0 4px; }
 .project h3 .n { font-size: 14px; font-weight: 400; color: var(--faint); margin-right: 2ch; vertical-align: 0.15em; }
+.project h3 a { text-decoration-color: var(--faint); }
+.project h3 a:hover { text-decoration-color: currentColor; }
 .mark { display: inline-block; font-weight: 400; color: var(--faint); margin-left: 1ch; transition: transform .7s var(--out); }
 .tagline { color: var(--faint); margin: 0 0 24px; }
 .project ul { list-style: none; padding: 0; margin: 24px 0; max-width: 64ch; }
@@ -159,9 +161,14 @@ code { transition: background-color .15s, color .15s; }
 }
 @keyframes bob { 50% { transform: translateY(-3px); } }
 @keyframes pulse { 50% { opacity: .25; } }
-.meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--faint); margin: 0; }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--faint); margin: 0; }
 .meta a { color: var(--ink); margin-left: 2ch; }
 .meta a:first-child { margin-left: 0; }
+.meta .demo-link {
+  display: inline-grid; place-items: center; min-height: 44px; padding: 0 16px; margin: 0;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none;
+}
+.meta .demo-link:hover { background: var(--paper); color: var(--ink); }
 
 
 /* windows: terminal captures print line by line, screenshots wipe in */
