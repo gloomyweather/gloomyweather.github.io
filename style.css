@@ -158,6 +158,9 @@ code { transition: background-color .15s, color .15s; }
 .meta a:first-child { margin-left: 0; }
 .meta.catalog-app { gap: 8px 16px; }
 .catalog-app .tagline { flex: 1 1 21ch; }
+.catalog-app .catalog-source { color: var(--faint); }
+.catalog-app .catalog-source:hover { color: var(--ink); }
+.catalog-app .atlas-link { margin-left: 0; padding-block: 4px; white-space: nowrap; }
 .demo-actions { display: flex; align-items: center; gap: 16px; }
 .meta .demo-link {
   --demo-accent: #1558f0;
