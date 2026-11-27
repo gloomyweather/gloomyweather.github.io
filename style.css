@@ -156,6 +156,8 @@ code { transition: background-color .15s, color .15s; }
 .meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--faint); margin: 0; }
 .meta a { color: var(--ink); margin-left: 2ch; }
 .meta a:first-child { margin-left: 0; }
+.meta.catalog-app { gap: 8px 16px; }
+.catalog-app .tagline { flex: 1 1 21ch; }
 .demo-actions { display: flex; align-items: center; gap: 16px; }
 .meta .demo-link {
   --demo-accent: #1558f0;
