@@ -1,98 +1,150 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gloomyweather</title>
-<meta name="description" content="small, quiet tools for the terminal and omarchy.">
-<meta property="og:title" content="gloomyweather">
-<meta property="og:description" content="small, quiet tools for the terminal and omarchy.">
+<title>vashchau (gloomyweather) · Software developer</title>
+<meta name="description" content="vashchau builds Rust terminal apps, Linux desktop integrations, and interactive software for the web. Explore the source and try the demos.">
+<link rel="canonical" href="https://gloomyweather.github.io/">
+<meta property="og:title" content="vashchau (gloomyweather) · Software developer">
+<meta property="og:description" content="Rust terminal apps, Linux desktop integrations, and interactive software for the web.">
 <meta property="og:url" content="https://gloomyweather.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://gloomyweather.github.io/og.png">
+<meta property="og:image" content="https://gloomyweather.github.io/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="gloomyweather: small, quiet tools for the terminal and omarchy.">
+<meta property="og:image:alt" content="gloomyweather · Software for the way I work">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=12">
-<script src="script.js?v=5" defer></script>
-<script src="demo.js?v=1" defer></script>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#10121a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try { const theme = localStorage.getItem("theme"); if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme; } catch {}</script>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/script.js?v=6" defer></script>
+<script src="/demo.js?v=2" defer></script>
 </head>
 <body>
-<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 <div class="page" id="top">
 <header class="top">
-  <a href="./">gloomyweather</a>
-  <nav aria-label="sections"><a href="#omarchy">projects</a><a href="#web">web</a><a href="https://github.com/gloomyweather">github</a></nav>
+  <a class="brand" href="/" aria-label="gloomyweather home"><span class="brand-mark" aria-hidden="true"></span>gloomyweather</a>
+  <nav aria-label="Main navigation">
+    <a href="#omarchy">Projects</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/gloomyweather">GitHub</a>
+  </nav>
 </header>
 
-<main>
-<section class="hero">
-  <div class="sky" aria-hidden="true">
-    <pre class="cloud c1">    .--.
- .-(    ).
-(___.__)__)</pre>
-    <pre class="cloud c2">       .--.
-    .-(    ).--.
-  .(            ).
- (___.__)__)___)</pre>
-    <pre class="cloud c3">  .--.
-.-(  ).
-(__.__)</pre>
-  </div>
-  <p class="prompt" aria-hidden="true"><span style="--n:8">$ whoami</span></p>
-  <h1><span class="type">gloomyweather</span><span class="cur" aria-hidden="true"></span></h1>
-  <p class="lead">small, quiet tools for <a href="https://omarchy.org">omarchy</a>, the terminal and the web.</p>
-</section>
+<main id="main">
+  <section class="hero" aria-labelledby="intro">
+    <img class="hero-image" src="/weather.webp" alt="" width="1500" height="844" fetchpriority="high">
+    <div class="hero-content">
+      <p class="label hero-label">vashchau / software developer</p>
+      <h1 id="intro">Software for<br>the way I work<span>.</span></h1>
+      <p class="lead">I build Rust terminal apps, Linux desktop integrations, and interactive projects for the web.</p>
+      <div class="actions">
+        <a class="button primary" href="#omarchy">Explore projects</a>
+        <a class="button secondary" href="https://github.com/gloomyweather">View GitHub</a>
+      </div>
+    </div>
+  </section>
 
-<section class="group" id="omarchy" aria-labelledby="omarchy-h">
-  <header><h2 id="omarchy-h">projects</h2></header>
+  <section class="group" id="omarchy" aria-labelledby="work-title">
+    <header class="section-heading">
+      <h2 id="work-title">Selected work</h2>
 
-  <div class="featured">
-    <article class="project" id="computer-use">
-      <h3><span class="n">01</span><a class="pn" href="https://github.com/gloomyweather/omarchy-computer-use">computer-use</a><span class="mark rot" aria-hidden="true">⌖</span></h3>
-      <p class="tagline">hands and eyes for ai agents on omarchy.</p>
-      <figure class="win">
-        <figcaption><span>omarchy-cu</span><span>mcp + cli</span></figcaption>
-        <pre class="tui feature-terminal" style="--lines:7"><code><span class="m">$ </span><span class="b">omarchy-cu find</span> \
-  "small, quiet tools"
-453  283  small, quiet tools
+    </header>
+    <div class="featured">
+      <article class="project case-study" id="todoterm">
+        <figure class="win">
+            <figcaption><span>todoterm</span><span>Interactive demo</span></figcaption>
+            <pre class="tui" style="--lines:13" role="img" aria-label="todoterm: a list of eight tasks with priorities and due dates, one selected"><span class="ln"> <span class="b"> ~ todo list ~</span>  (=^<span class="g">･</span>ω<span class="g">･</span>^=)                                                     <span class="cnt">2</span>/8</span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!!</span> <span class="tx">finish the jot readme</span>                                             today</span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!</span> <span class="tx">reply to the landlord about the heater</span>                          <span class="m">tomorrow</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!</span> <span class="tx">renew library books</span>                                                   <span class="m">wed</span></span><span class="ln t sel"><span class="gut"> › </span><span class="box m">[ ] </span><span class="tx">book a dentist appointment</span>                                              <span class="m">fri</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">try the new omarchy theme</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">read chapter 16 of the rust book</span>                                     <span class="m">nov 03</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="b">!!</span> <span class="tx">back up dotfiles</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="tx">buy coffee beans</span></span><span class="ln"> </span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln"> <span class="b"> a</span><span class="m"> add </span><span class="b"> spc</span><span class="m"> done </span><span class="b"> e</span><span class="m"> edit </span><span class="b"> d</span><span class="m"> delete </span><span class="b"> u</span><span class="m"> undo </span><span class="b"> /</span><span class="m"> filter </span><span class="b"> J/K</span><span class="m"> move </span><span class="b"> p</span><span class="m"> priority </span><span class="b"> ?</span><span class="m"> help</span></span></pre>
+          </figure>
+        <div class="case-body">
+          <p class="label">Rust / terminal UI</p>
+          <h3><a class="pn" href="https://github.com/gloomyweather/todoterm">todoterm</a></h3>
+          <p class="tagline">A keyboard-first task manager with Vim-style controls, inline priorities and due dates, and atomic saves.</p>
+          <div class="actions project-actions"><a class="text-link" href="https://github.com/gloomyweather/todoterm">Source on GitHub</a></div>
+          <p class="demo-note">Focus the demo, then press <kbd>a</kbd> to add or <kbd>Space</kbd> to complete a task. Changes stay in this browser.</p><details class="project-details">
+        <summary>Install &amp; implementation</summary>
+        <div class="detail-content">
+          <ul>
+            <li>one window, one list. vim-like keys, priorities and due dates right in the text: <code>buy milk !! @fri</code>.</li>
+            <li><code>super + alt + t</code> opens it in a floating window, or focuses it if it's already open.</li>
+            <li>follows the current omarchy theme and repaints live when you switch themes.</li>
+            <li>Writes changes atomically, reloads edits from other tools, and supports undo and redo.</li>
+          </ul>
+          <pre class="cmd">git clone https://github.com/gloomyweather/todoterm
+cd todoterm
+contrib/omarchy/install.sh</pre>
+          <p class="meta"><span>rust · gpl-3.0 · 0.2.0</span><span><a href="https://github.com/gloomyweather/todoterm">source</a></span></p>
+        </div>
+      </details>
+        </div>
+      </article>
+      <article class="project case-study" id="stereolingua">
+        <figure class="win">
+            <figcaption><span>stereolingua</span><span>Family tree view</span></figcaption>
+            <img class="shot atlas-shot" src="stereolingua.webp" width="1280" height="800" loading="lazy" decoding="async" alt="stereolingua showing the word journey for mother alongside a constellation of indo-european languages">
+          </figure>
+        <div class="case-body">
+          <p class="label">TypeScript / React / Three.js</p>
+          <h3><a class="pn" href="/stereolingua/">Stereolingua</a></h3>
+          <p class="tagline">An interactive 3D atlas of Indo-European languages. Switch between a family tree and a globe, then trace 29 word histories across more than 140 language entries.</p>
+          <div class="actions project-actions"><a class="text-link" href="/stereolingua/">Open the atlas</a><a class="text-link" href="https://github.com/gloomyweather/stereolingua">Source on GitHub</a></div>
+          <details class="project-details">
+        <summary>Atlas features &amp; local setup</summary>
+        <div class="detail-content">
+          <ul>
+            <li>explore living, extinct and reconstructed languages as constellations on a family tree, with height representing time.</li>
+            <li>switch between the tree and a globe, play through the timeline, or search for a language, word or historical form.</li>
+            <li>follow inherited words and borrowings across languages, and compare printed usage with google books ngrams.</li>
+          </ul>
+          <pre class="cmd">git clone https://github.com/gloomyweather/stereolingua
+cd stereolingua
+npm ci
+npm run dev</pre>
+          <p class="meta">typescript · webgl</p>
+        </div>
+      </details>
+        </div>
+      </article>
+    </div>
+    <div class="catalog">
+      <section class="project-group" aria-labelledby="linux-title">
+        <h3 class="section-title" id="linux-title">Linux &amp; terminal</h3>
+      <article class="project catalog-row" id="computer-use">
+        <div>
+          <p class="label">Python / Wayland</p>
+          <h3><a class="pn" href="https://github.com/gloomyweather/omarchy-computer-use">omarchy-computer-use</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">An Omarchy desktop integration exposing screenshots, OCR, accessibility data, and window controls through a CLI and MCP. A visible activity indicator and pause shortcut keep the desktop state legible.</p>
 
-<span class="m">$ </span><span class="b">omarchy-cu click-text</span> \
-  "omarchy-gdrive"
-clicked 'omarchy-gdrive' at 469 444</code></pre>
-      </figure>
-      <details class="project-details feature-details">
-        <summary>install &amp; details</summary>
+          <details class="project-details feature-details">
+        <summary>Overview &amp; installation</summary>
         <div class="detail-content">
           <figure class="win">
             <figcaption><span>claude code</span><span>super + ctrl + alt + p to pause</span></figcaption>
             <pre class="tui" style="--lines:21" role="img" aria-label="a terminal session: omarchy-cu finds text on screen with ocr, clicks it, refuses to type into the agent's own terminal, reads the omarchy theme and pauses agent input">  ⌖ <span class="b">omarchy-cu</span><span class="m">  ·  mcp + cli</span>                       <span class="b">● claude is using your computer</span>
   <span class="m">────────────────────────────────────────────────────────────────────────────────</span>
- 
+
   <span class="m">$ </span><span class="b">omarchy-cu find "small, quiet tools"</span>
   453  283  small, quiet tools
- 
+
   <span class="m">$ </span><span class="b">omarchy-cu click-text "omarchy-gdrive"</span>
   clicked 'omarchy-gdrive' at 469 444
- 
+
   <span class="m">$ </span><span class="b">omarchy-cu key j</span>
   <span class="m">error: the focused window [foot] is the agent's own terminal; keyboard</span>
   <span class="m">input there would hit the agent itself. focus the target window first.</span>
- 
+
   <span class="m">$ </span><span class="b">omarchy-cu omarchy theme current</span>
   Mono
- 
+
   <span class="m">$ </span><span class="b">omarchy-cu pause</span>
   paused
- 
+
   <span class="m">────────────────────────────────────────────────────────────────────────────────</span>
   <span class="b">find</span><span class="m"> text  </span><span class="b">click</span><span class="m">  </span><span class="b">type</span><span class="m">  </span><span class="b">key</span><span class="m">  </span><span class="b">ui</span><span class="m"> tree  </span><span class="b">launch</span><span class="m">  </span><span class="b">window</span><span class="m">  </span><span class="b">omarchy</span><span class="m">  </span><span class="b">ask</span><span class="m">  </span><span class="b">pause</span></pre>
           </figure>
@@ -108,43 +160,18 @@ clicked 'omarchy-gdrive' at 469 444</code></pre>
           <p class="meta"><span>python · mit · 0.2.1</span><span><a href="https://github.com/gloomyweather/omarchy-computer-use">source</a></span></p>
         </div>
       </details>
-    </article>
-
-    <article class="project" id="orpheus">
-      <h3 id="web"><span class="n">02</span><a class="pn" href="orpheus/">orpheus</a><span class="mark pulse" aria-hidden="true">∿</span></h3>
-      <p class="tagline">endless generative ambient in the browser.</p>
-      <figure class="win">
-        <figcaption><span>orpheus</span><span>the lyre plays along</span></figcaption>
-        <img class="shot" src="orpheus.webp?v=2" width="1424" height="802" loading="lazy" decoding="async" alt="orpheus in dark mode: a play button, mood presets grouped by purpose, four big knobs and an ascii lyre whose strings follow the chord that is playing">
-      </figure>
-      <p class="meta feature-actions">
-        <span class="demo-actions">
-          <a href="https://github.com/gloomyweather/orpheus">source</a>
-          <a class="demo-link" href="orpheus/"><span class="demo-play" aria-hidden="true"></span>try orpheus</a>
-        </span>
-      </p>
-      <details class="project-details">
-        <summary>details</summary>
-        <div class="detail-content">
-          <ul>
-            <li>a pad, sparse notes, noise and rain, all synthesized live with web audio. no samples, no loops, never the same twice.</li>
-            <li>eighteen moods for focus, sleep and rest, four big knobs, and every parameter one click away.</li>
-            <li>slow harmony, an open low register, a soft top end: easy to ignore, easy to listen to.</li>
-            <li>an ascii lyre that plays along, a scrolling score, a landscape for each mood. a sleep timer fades the sound and the screen together.</li>
-            <li>everything runs in your browser; nothing is sent anywhere.</li>
-          </ul>
-          <p class="meta">html · js · web audio</p>
         </div>
-      </details>
-    </article>
-  </div>
-
-  <div class="catalog">
-    <article class="project catalog-row" id="omarchy-gdrive">
-      <h3><span class="n">03</span><a class="pn" href="https://github.com/gloomyweather/omarchy-gdrive-app">omarchy-gdrive</a></h3>
-      <p class="tagline">google drive as a normal folder on omarchy.</p>
-      <details class="project-details">
-        <summary>install &amp; details</summary>
+      </article>
+      <article class="project catalog-row" id="omarchy-gdrive">
+        <div>
+          <p class="label">Shell / rclone</p>
+          <h3><a class="pn" href="https://github.com/gloomyweather/omarchy-gdrive-app">omarchy-gdrive</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">Mounts Google Drive as a folder on Omarchy, with Nautilus integration, a Quickshell status indicator, shared drives, and offline caching.</p>
+          <a class="text-link" href="https://gloomyweather.github.io/omarchy-gdrive-app/">Project site</a>
+          <details class="project-details">
+        <summary>Integration &amp; installation</summary>
         <div class="detail-content">
           <ul>
             <li>open, edit and save drive files from files, the terminal or any app. built on <a href="https://rclone.org/">rclone</a>.</li>
@@ -158,37 +185,18 @@ clicked 'omarchy-gdrive' at 469 444</code></pre>
           <p class="meta"><span>shell · mit</span><span><a href="https://gloomyweather.github.io/omarchy-gdrive-app/">site</a><a href="https://github.com/gloomyweather/omarchy-gdrive-app">source</a></span></p>
         </div>
       </details>
-    </article>
-
-    <article class="project catalog-row" id="todoterm">
-      <h3><span class="n">04</span><a class="pn" href="https://github.com/gloomyweather/todoterm">todoterm</a><span class="mark bob" aria-hidden="true">૮ ˶ᵔ ᵕ ᵔ˶ ა</span></h3>
-      <p class="tagline">a minimalist task manager for the terminal.</p>
-      <details class="project-details">
-        <summary>demo &amp; details</summary>
-        <div class="detail-content">
-          <figure class="win">
-            <figcaption><span>todoterm</span><span>super + alt + t</span></figcaption>
-            <pre class="tui" style="--lines:13" role="img" aria-label="todoterm: a list of eight tasks with priorities and due dates, one selected"><span class="ln"> <span class="b"> ~ todo list ~</span>  (=^<span class="g">･</span>ω<span class="g">･</span>^=)                                                     <span class="cnt">2</span>/8</span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!!</span> <span class="tx">finish the jot readme</span>                                             today</span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!!</span> <span class="tx">reply to the landlord about the heater</span>                          <span class="m">tomorrow</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="b">!</span> <span class="tx">renew library books</span>                                                   <span class="m">wed</span></span><span class="ln t sel"><span class="gut"> › </span><span class="box m">[ ] </span><span class="tx">book a dentist appointment</span>                                              <span class="m">fri</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">try the new omarchy theme</span></span><span class="ln t"><span class="gut">   </span><span class="box m">[ ] </span><span class="tx">read chapter 16 of the rust book</span>                                     <span class="m">nov 03</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="b">!!</span> <span class="tx">back up dotfiles</span></span><span class="ln t done"><span class="gut">   </span><span class="box m">[x] </span><span class="tx">buy coffee beans</span></span><span class="ln"> </span><span class="ln"> <span class="m">──────────────────────────────────────────────────────────────────────────────────</span></span><span class="ln"> <span class="b"> a</span><span class="m"> add </span><span class="b"> spc</span><span class="m"> done </span><span class="b"> e</span><span class="m"> edit </span><span class="b"> d</span><span class="m"> delete </span><span class="b"> u</span><span class="m"> undo </span><span class="b"> /</span><span class="m"> filter </span><span class="b"> J/K</span><span class="m"> move </span><span class="b"> p</span><span class="m"> priority </span><span class="b"> ?</span><span class="m"> help</span></span></pre>
-          </figure>
-          <ul>
-            <li>one window, one list. vim-like keys, priorities and due dates right in the text: <code>buy milk !! @fri</code>.</li>
-            <li><code>super + alt + t</code> opens it in a floating window, or focuses it if it's already open.</li>
-            <li>follows the current omarchy theme and repaints live when you switch themes.</li>
-            <li>saves after every change, atomically. a broken <code>todo.json</code> is never overwritten.</li>
-          </ul>
-          <pre class="cmd">git clone https://github.com/gloomyweather/todoterm
-cd todoterm
-contrib/omarchy/install.sh</pre>
-          <p class="meta"><span>rust · gpl-3.0 · 0.2.0</span><span><a href="https://github.com/gloomyweather/todoterm">source</a></span></p>
         </div>
-      </details>
-    </article>
+      </article>
+      <article class="project catalog-row" id="jot">
+        <div>
+          <p class="label">Rust / Markdown</p>
+          <h3><a class="pn" href="https://github.com/gloomyweather/jot">jot</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">A terminal notebook with rendered previews, autosave, and plain Markdown files you can edit with any editor.</p>
 
-    <article class="project catalog-row" id="jot">
-      <h3><span class="n">05</span><a class="pn" href="https://github.com/gloomyweather/jot">jot</a><span class="mark rot" aria-hidden="true">◆</span></h3>
-      <p class="tagline">quick notes for the terminal.</p>
-      <details class="project-details">
-        <summary>demo &amp; details</summary>
+          <details class="project-details">
+        <summary>Interactive demo &amp; installation</summary>
         <div class="detail-content">
           <figure class="win">
             <figcaption><span>jot</span><span>super + alt + n</span></figcaption>
@@ -226,13 +234,89 @@ contrib/omarchy/install.sh</pre>
           <p class="meta"><span>rust · gpl-3.0 · 0.1.0</span><span><a href="https://github.com/gloomyweather/jot">source</a></span></p>
         </div>
       </details>
-    </article>
+        </div>
+      </article>
+      <article class="project catalog-row" id="palwall">
+        <div>
+          <p class="label">Rust / image processing</p>
+          <h3><a class="pn" href="https://github.com/gloomyweather/palwall">palwall</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">Recolors individual images or whole folders to match a terminal palette, preserving detail and transparency. Includes 21 built-in themes and supports custom palettes.</p>
 
-    <article class="project catalog-row" id="ember">
-      <h3><span class="n">06</span><a class="pn" href="https://github.com/gloomyweather/omarchy-ember-theme">ember</a><span class="mark rot" aria-hidden="true">◐</span></h3>
-      <p class="tagline">a black-and-white omarchy theme with one orange accent.</p>
-      <details class="project-details">
-        <summary>preview &amp; details</summary>
+          <details class="project-details">
+        <summary>Before and after &amp; installation</summary>
+        <div class="detail-content">
+          <figure class="win">
+            <figcaption><span>palwall</span><span>original · mocha · gruvbox dark</span></figcaption>
+            <img class="shot" src="palwall.webp?v=2" width="1444" height="642" loading="lazy" decoding="async" alt="an alpine lake at sunset above a rainy tokyo alley. each row shows the original, catppuccin mocha and gruvbox dark from left to right">
+          </figure>
+          <ul>
+            <li>recolors one image or a whole folder, with the light, shadows and gradients intact.</li>
+            <li>21 built-in themes, including catppuccin, dracula and tokyo night. bring your own colors in a toml file or on the command line.</li>
+            <li>saves a png at the original size and keeps transparency.</li>
+          </ul>
+          <pre class="cmd">cargo install --locked --git https://github.com/gloomyweather/palwall.git</pre>
+          <p>try <code>palwall convert --theme catppuccin-mocha photo.jpg</code>.</p>
+          <p class="meta"><span>rust · cli</span><span><a href="https://github.com/gloomyweather/palwall">source</a></span></p>
+        </div>
+      </details>
+        </div>
+      </article>
+      </section>
+      <section class="project-group" id="web" aria-labelledby="web-title">
+        <h3 class="section-title" id="web-title">Web experiments</h3>
+      <article class="project catalog-row" id="orpheus">
+        <div>
+          <p class="label">JavaScript / Web Audio</p>
+          <h3><a class="pn" href="/orpheus/">Orpheus</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">An ambient sound generator that synthesizes its audio in the browser. Eighteen moods, an animated lyre, and a sleep timer shape a session.</p>
+          <div class="actions project-actions"><a class="text-link" href="/orpheus/">Play Orpheus</a><a class="text-link" href="https://github.com/gloomyweather/orpheus">Source on GitHub</a></div>
+          <details class="project-details">
+        <summary>How the audio works</summary>
+        <div class="detail-content">
+          <figure class="win">
+        <figcaption><span>orpheus</span><span>the lyre plays along</span></figcaption>
+        <img class="shot" src="orpheus.webp?v=2" width="1424" height="802" loading="lazy" decoding="async" alt="orpheus in dark mode: a play button, mood presets grouped by purpose, four big knobs and an ascii lyre whose strings follow the chord that is playing">
+      </figure>
+          <ul>
+            <li>a pad, sparse notes, noise and rain, all synthesized live with web audio. no samples, no loops, never the same twice.</li>
+            <li>eighteen moods for focus, sleep and rest, four big knobs, and every parameter one click away.</li>
+            <li>slow harmony, an open low register, a soft top end: easy to ignore, easy to listen to.</li>
+            <li>an ascii lyre that plays along, a scrolling score, a landscape for each mood. a sleep timer fades the sound and the screen together.</li>
+            <li>everything runs in your browser; nothing is sent anywhere.</li>
+          </ul>
+          <p class="meta">html · js · web audio</p>
+        </div>
+      </details>
+        </div>
+      </article>
+      <article class="project catalog-row" id="gribok">
+        <div>
+          <p class="label">JavaScript / Canvas</p>
+          <h3><a class="pn" href="/gribok/">Грибок</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">A pixel-art arcade game with midair combos, changing physics, and a boss at 149 points. Play with a keyboard or touch controls.</p>
+          <div class="actions project-actions"><a class="text-link" href="/gribok/">Play Грибок</a><a class="text-link" href="https://github.com/gloomyweather/gloomyweather.github.io/blob/main/gribok/index.html">Source on GitHub</a></div>
+
+        </div>
+      </article>
+      </section>
+      <section class="project-group" aria-labelledby="themes-title">
+        <h3 class="section-title" id="themes-title">Omarchy themes</h3>
+      <article class="project catalog-row" id="ember">
+        <div>
+          <p class="label">Desktop theme</p>
+          <h3><a class="pn" href="https://github.com/gloomyweather/omarchy-ember-theme">Ember</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">Light and dark themes built around a single burnt-orange accent, with scripted wallpapers and matching boot and unlock screens.</p>
+
+          <details class="project-details">
+        <summary>Wallpapers &amp; installation</summary>
         <div class="detail-content">
           <figure class="win">
             <figcaption><span>ember · ember-light</span><span>4 of 24 wallpapers</span></figcaption>
@@ -250,12 +334,18 @@ omarchy theme set ember</pre>
           <p class="meta"><span>theme · mit</span><span><a href="https://github.com/gloomyweather/omarchy-ember-theme">dark</a><a href="https://github.com/gloomyweather/omarchy-ember-light-theme">light</a></span></p>
         </div>
       </details>
-    </article>
-    <article class="project catalog-row" id="mono">
-      <h3><span class="n">07</span><a class="pn" href="https://github.com/gloomyweather/omarchy-mono-theme">mono</a><span class="mark pulse" aria-hidden="true">▒</span></h3>
-      <p class="tagline">a grayscale omarchy theme with real colors in the terminal.</p>
-      <details class="project-details">
-        <summary>preview &amp; details</summary>
+        </div>
+      </article>
+      <article class="project catalog-row" id="mono">
+        <div>
+          <p class="label">Desktop theme</p>
+          <h3><a class="pn" href="https://github.com/gloomyweather/omarchy-mono-theme">Mono</a></h3>
+        </div>
+        <div class="row-content">
+          <p class="tagline">A graphite desktop paired with a full syntax palette in Foot and Neovim, plus six scripted wallpapers.</p>
+
+          <details class="project-details">
+        <summary>Desktop preview &amp; installation</summary>
         <div class="detail-content">
           <figure class="win">
             <figcaption><span>mono</span><span>neovim and foot on the contours wallpaper</span></figcaption>
@@ -272,82 +362,47 @@ omarchy theme set mono</pre>
           <p class="meta"><span>theme · mit</span><span><a href="https://github.com/gloomyweather/omarchy-mono-theme">source</a></span></p>
         </div>
       </details>
-    </article>
-
-    <article class="project catalog-row" id="stereolingua">
-      <h3><span class="n">08</span><a class="pn" href="stereolingua/">stereolingua</a></h3>
-      <div class="meta catalog-app">
-        <p class="tagline">an interactive 3d atlas of indo-european languages.</p>
-        <span class="demo-actions">
-          <a class="catalog-source" href="https://github.com/gloomyweather/stereolingua">source</a>
-          <a class="atlas-link" href="stereolingua/">open atlas <span aria-hidden="true">→</span></a>
-        </span>
-      </div>
-      <details class="project-details">
-        <summary>preview &amp; details</summary>
-        <div class="detail-content">
-          <figure class="win">
-            <figcaption><span>stereolingua</span><span>an atlas of the indo-european sky</span></figcaption>
-            <img class="shot" src="stereolingua.webp" width="1280" height="800" loading="lazy" decoding="async" alt="stereolingua showing the word journey for mother alongside a constellation of indo-european languages">
-          </figure>
-          <ul>
-            <li>explore living, extinct and reconstructed languages as constellations on a family tree, with height representing time.</li>
-            <li>switch between the tree and a globe, play through the timeline, or search for a language, word or historical form.</li>
-            <li>follow inherited words and borrowings across languages, and compare printed usage with google books ngrams.</li>
-          </ul>
-          <pre class="cmd">git clone https://github.com/gloomyweather/stereolingua
-cd stereolingua
-npm ci
-npm run dev</pre>
-          <p class="meta">typescript · webgl</p>
         </div>
-      </details>
-    </article>
+      </article>
+      </section>
+    </div>
+  </section>
 
-    <article class="project catalog-row" id="palwall">
-      <h3><span class="n">09</span><a class="pn" href="https://github.com/gloomyweather/palwall">palwall</a></h3>
-      <p class="tagline">wallpapers in the colors of your terminal.</p>
-      <details class="project-details">
-        <summary>preview, install &amp; details</summary>
-        <div class="detail-content">
-          <figure class="win">
-            <figcaption><span>palwall</span><span>original · mocha · gruvbox dark</span></figcaption>
-            <img class="shot" src="palwall.webp?v=2" width="1444" height="642" loading="lazy" decoding="async" alt="an alpine lake at sunset above a rainy tokyo alley. each row shows the original, catppuccin mocha and gruvbox dark from left to right">
-          </figure>
-          <ul>
-            <li>recolors one image or a whole folder, with the light, shadows and gradients intact.</li>
-            <li>21 built-in themes, including catppuccin, dracula and tokyo night. bring your own colors in a toml file or on the command line.</li>
-            <li>saves a png at the original size and keeps transparency.</li>
-          </ul>
-          <pre class="cmd">cargo install --locked --git https://github.com/gloomyweather/palwall.git</pre>
-          <p>try <code>palwall convert --theme catppuccin-mocha photo.jpg</code>.</p>
-          <p class="meta"><span>rust · cli</span><span><a href="https://github.com/gloomyweather/palwall">source</a></span></p>
-        </div>
-      </details>
-    </article>
-  </div>
-</section>
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div>
+      <p class="label">About me</p>
+      <h2 id="about-title">Linux, words &amp; models.</h2>
+    </div>
+    <div>
+      <p>I’m vashchau, the developer behind gloomyweather. I build terminal tools around familiar workflows, from notes in ordinary Markdown files to a task list I can open with a shortcut. On the web, I use interactive software to explore languages and sound.</p>
+      <p>You can find my code, issues, and releases on GitHub.</p>
+      <a class="button secondary" href="https://github.com/gloomyweather">Find me on GitHub</a>
+    </div>
+  </section>
 </main>
 
 <footer class="bottom">
-  <span>plain html and a little vanilla js. no third parties, no tracking.</span>
-  <span><a class="up" href="#top">↑ top</a><a href="https://github.com/gloomyweather">github.com/gloomyweather</a></span>
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>gloomyweather</a>
+  <div class="actions">
+    <button class="theme" id="keys-button" type="button" hidden>Keyboard shortcuts</button>
+    <a href="https://github.com/gloomyweather/gloomyweather.github.io">Site source</a>
+  </div>
 </footer>
 </div>
 <dialog id="help" class="help" aria-labelledby="help-h">
-  <div class="pad">
-    <h2 id="help-h">keys</h2>
-    <dl>
-      <dt><kbd>j</kbd><kbd>k</kbd></dt><dd>next / previous project</dd>
-      <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>jump to a project</dd>
-      <dt><kbd>g</kbd><kbd>G</kbd></dt><dd>top / bottom</dd>
-      <dt><kbd>t</kbd></dt><dd>light / dark</dd>
-      <dt><kbd>/</kbd> <kbd>ctrl</kbd><kbd>k</kbd></dt><dd>search and commands</dd>
-      <dt><kbd>?</kbd></dt><dd>this window</dd>
-    </dl>
-    <p>in the todoterm window: hover, click, or j / k / space.</p>
-    <p>esc closes.</p>
+  <div class="dialog-head">
+    <h2 id="help-h">Keyboard shortcuts</h2>
+    <form method="dialog"><button class="button secondary" autofocus>Close</button></form>
   </div>
+  <dl>
+    <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next or previous project</dd>
+    <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Jump to a project</dd>
+    <dt><kbd>g</kbd> <kbd>G</kbd></dt><dd>Top or bottom</dd>
+    <dt><kbd>t</kbd></dt><dd>Toggle theme</dd>
+    <dt><kbd>/</kbd> or <kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Search projects and commands</dd>
+    <dt><kbd>?</kbd></dt><dd>Show shortcuts</dd>
+  </dl>
+  <label class="keys-choice"><input type="checkbox" id="single-keys"> Enable single-key shortcuts</label>
 </dialog>
 </body>
 </html>

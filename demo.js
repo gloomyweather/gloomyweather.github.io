@@ -24,8 +24,8 @@
     pre.tabIndex = 0;
     pre.title = coarse ? "" : "click, then use the keys at the bottom";
     const draw = () => { pre.innerHTML = app.render(); };
-    pre.addEventListener("focus", () => { fig.classList.add("on"); hint.textContent = " · esc to leave"; app.focus && app.focus(true); draw(); });
-    pre.addEventListener("blur", () => { fig.classList.remove("on"); hint.textContent = coarse ? " · tap to try" : " · click to try"; draw(); });
+    pre.addEventListener("focus", () => { fig.classList.add("on"); hint.textContent = " · esc to leave"; });
+    pre.addEventListener("blur", () => { fig.classList.remove("on"); hint.textContent = coarse ? " · tap to try" : " · click to try"; });
     pre.addEventListener("keydown", e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (app.key(e.key, e, pre)) { e.preventDefault(); e.stopPropagation(); draw(); }
@@ -97,7 +97,6 @@
         if (pos < top) top = pos;
         if (pos >= top + ROWS) top = pos - ROWS + 1;
         if (top > Math.max(0, v.length - ROWS)) top = Math.max(0, v.length - ROWS);
-        const focused = d.activeElement === pre;
         const done = st.tasks.filter(t => t.x).length;
         const right = `${done}/${st.tasks.length}`;
         const head = ` <span class="b"> ~ todo list ~</span>  (=^<span class="g">･</span>ω<span class="g">･</span>^=)` + (filter && mode !== "filter" ? `<span class="m">  / ${esc(clip(filter, 20))}</span>` : "") + " ".repeat(Math.max(1, 83 - 26 - right.length - (filter && mode !== "filter" ? 4 + len(clip(filter, 20)) : 0))) + right;
@@ -105,7 +104,7 @@
         if (help) HELP.forEach(l => lines.push(`<span class="ln">${l || " "}</span>`));
         else {
           const slice = v.slice(top, top + ROWS);
-          slice.forEach(i => lines.push(row(st.tasks[i], i, focused ? i === st.sel : i === st.sel)));
+          slice.forEach(i => lines.push(row(st.tasks[i], i, i === st.sel)));
           if (!v.length) lines.push(`<span class="ln m">    ${filter ? "no matches." : "nothing here."} ${filter ? "esc clears the filter." : "press a to add a task."}</span>`);
           for (let n = Math.max(slice.length, v.length ? 0 : 1); n < ROWS; n++) lines.push('<span class="ln"> </span>');
         }
@@ -234,12 +233,10 @@
     ];
     const L = 33;
     const app = {
-      focus() {},
       render() {
         const ls = list();
         if (!ls.some(n => n.id === st.sel) && ls.length) st.sel = ls[0].id;
         const n = ls.find(x => x.id === st.sel);
-        const focused = d.activeElement === pre;
         const lines = [];
         const total = `${st.notes.length} note${st.notes.length === 1 ? "" : "s"}`;
         lines.push(`<span class="ln">  ◆ <span class="b">jot</span><span class="m">  ·  ${total}${" ".repeat(Math.max(1, 82 - 2 - 2 - 3 - 5 - len(total) - 7))}~/Notes</span></span>`);
@@ -329,12 +326,15 @@
     pre.parentElement.append(ta);
     let target = null, fresh = false;
     function place() {
-      const fs = parseFloat(getComputedStyle(pre).fontSize);
-      ta.style.fontSize = fs + "px";
-      ta.style.left = "37ch";
-      ta.style.top = pre.offsetTop + 12 + 5 * fs * 1.3 + "px";
-      ta.style.width = "44ch";
-      ta.style.height = 14 * fs * 1.3 + "px";
+      const style = getComputedStyle(pre);
+      const fontSize = parseFloat(style.fontSize);
+      const lineHeight = parseFloat(style.lineHeight);
+      const fullWidth = pre.scrollWidth > pre.clientWidth;
+      ta.style.fontSize = (fullWidth ? Math.max(16, fontSize) : fontSize) + "px";
+      ta.style.left = fullWidth ? ".75rem" : "37ch";
+      ta.style.top = pre.offsetTop + parseFloat(style.paddingTop) + (fullWidth ? 2 : 5) * lineHeight + "px";
+      ta.style.width = fullWidth ? "calc(100% - 1.5rem)" : "44ch";
+      ta.style.height = 14 * lineHeight + "px";
     }
     function edit(n, isNew) {
       target = n; fresh = !!isNew; editing = true;
