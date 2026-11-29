@@ -197,7 +197,7 @@
     function select(index) {
       selected = index;
       for (const [i, item] of [...list.children].entries()) {
-        item.classList.toggle("sel", i === index);
+        item.classList.toggle("sel", Boolean(item.id) && i === index);
         if (item.id) item.setAttribute("aria-selected", String(i === index));
       }
       const item = list.children[index];
@@ -231,7 +231,12 @@
         item.addEventListener("click", () => run(index));
         return item;
       }));
-      if (!results.length) list.append(make("li", "none", "No matching projects or commands."));
+      if (!results.length) {
+        const empty = make("li", "none", "No matching projects or commands.");
+        empty.setAttribute("role", "option");
+        empty.setAttribute("aria-disabled", "true");
+        list.append(empty);
+      }
       count.textContent = query ? String(results.length) + (results.length === 1 ? " result" : " results") : "";
       select(0);
     }
