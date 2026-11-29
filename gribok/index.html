@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Лесная аркада про грибок. Прыгай на усатых соперников и набирай очки!">
-<title>Грибок: прыг да скок!</title>
+<meta name="description" content="Грибная аркада с батутным дождём, комбо и боссом на 149 очках.">
+<title>Грибок: споры вышли из-под контроля</title>
 <style>
 :root {
   color-scheme: light;
   --ink: #211f1a;
   --plastic: #e8dfc7;
-  --red: #ab392b;
+  --red: #813256;
   font: 700 16px ui-monospace, "Courier New", monospace;
   color: var(--ink);
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #332e28; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #282538; }
 main { width: min(900px, calc(100% - 32px)); margin: 16px; padding: 18px; background: var(--plastic); border: 3px solid var(--ink); box-shadow: 8px 8px #171612; }
 header, footer, .hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 header { margin-bottom: 12px; }
@@ -26,7 +26,20 @@ button:focus-visible { outline: 3px solid #fff1a9; outline-offset: 3px; }
 .frame { position: relative; overflow: hidden; border: 5px solid var(--ink); background: #292345; }
 canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .hud { position: absolute; inset: 5px 6px auto; pointer-events: none; color: #fff4c9; }
-.hud span { background: #211b30; padding: 3px 6px; }
+.hud > span { background: #211b30; padding: 3px 6px; }
+.hud #combo { color: #f9ed84; }
+.event {
+  position: absolute; inset: auto 6px 6px; min-height: 25px;
+  display: flex; justify-content: center; align-items: center;
+  overflow: hidden; background: #211b30; color: #fff4c9;
+  border: 1px solid currentColor; text-align: center; pointer-events: none;
+}
+.event strong { z-index: 1; padding: 2px 5px 4px; }
+.event i { position: absolute; bottom: 0; inset-inline: 0; height: 3px; background: currentColor; transform-origin: left; }
+@media (max-width: 480px), (max-height: 480px) {
+  .event, .hud { font-size: 13px; }
+  .hud { gap: 4px; }
+}
 #health { color: #ff9e87; letter-spacing: .12em; }
 .overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; background: #1915235e; }
 [hidden] { display: none !important; }
@@ -93,12 +106,13 @@ kbd { font: inherit; border: 1px solid; padding: 1px 4px; }
 <header><div class="brand">ГРИБОК</div><button class="quiet" id="sound" aria-pressed="false">Звук выкл.</button></header>
 <div class="frame">
 <canvas width="480" height="270" aria-label="Лесная игровая площадка"></canvas>
-<div class="hud" hidden><span id="score">Счёт 0</span><span id="health" aria-label="3 жизни">♥♥♥</span></div>
+<div class="hud" hidden><span id="score">Счёт 0</span><span id="combo" hidden></span><span id="health" aria-label="3 жизни">♥♥♥</span></div>
+<div class="event" hidden role="status"><strong></strong><i aria-hidden="true"></i></div>
 <div class="overlay">
 <section class="panel" aria-labelledby="title">
-<h1 id="title">Прыг да скок!</h1>
-<p id="message">Прыгай на соперников сверху.</p>
-<button class="play" id="play">Играть</button>
+<h1 id="title">Споры вышли<br>из-под контроля</h1>
+<p id="message">Прыгай по усачам. Земля сбрасывает комбо.</p>
+<button class="play" id="play">В лес!</button>
 </section>
 </div>
 </div>
@@ -137,9 +151,9 @@ function rect(x,y,w,h,color, target=ctx) {
   target.fillStyle=color;
   target.fillRect(Math.round(x),Math.round(y),w,h);
 }
-function sprite(rows,x,y,flip=false,target=ctx) {
+function sprite(rows,x,y,flip=false,size=1) {
   rows.forEach((row,j)=>[...row].forEach((pixel,i)=>{
-    if(palette[pixel]) rect(x+(flip?rows[0].length-1-i:i),y+j,1,1,palette[pixel],target);
+    if(palette[pixel]) rect(x+(flip?rows[0].length-1-i:i)*size,y+j*size,size,size,palette[pixel]);
   }));
 }
 let seed=282;
@@ -194,6 +208,18 @@ for(const x of [12,24,46,154,188,279,336,428,458,470]){
   paint(x,212,2,8,'#8a8584');paint(x-2,209,6,3,'#dc9e9e');paint(x-1,208,4,1,'#f8bf9f');
 }
 
+const springs = [28, 172, 308, 446];
+const events = [
+  { id: 'rain', label: 'ДОЖДЬ ИЗ БАТУТОВ', color: '#e0ff93', duration: 480 },
+  { id: 'moon', label: 'ЛЕС УЛЕТЕЛ НА ЛУНУ', color: '#d7c0ff', duration: 420 },
+  { id: 'parade', label: 'НЕСАНКЦИОНИРОВАННЫЙ ПАРАД УСОВ', color: '#ffe291', duration: 480 },
+  { id: 'turbo', label: 'КТО ДАЛ ГРИБУ КОФЕ?', color: '#ffaccf', duration: 360 },
+];
+const eventLabel = $('.event strong');
+const eventMeter = $('.event i');
+const eventBanner = $('.event');
+let combo, eventIndex, currentEvent, eventEnds, nextEvent, boss, bossDefeated, callouts;
+
 let state='ready', player, enemies, particles, score, health, cooldown, spawnIn, elapsed;
 let record=0, audio, sound=false;
 try {record=Number(localStorage.getItem('gribok-best'))||0;} catch {}
@@ -241,11 +267,22 @@ $('#sound').onclick=()=>{
 function reset(){
   player={x:110,y:floor-18,vx:0,vy:0,flip:false,grounded:true,jumpCut:false};
   enemies=[{x:365,y:floor-18,dir:-1,speed:1.05}];
-  particles=[];score=0;health=3;cooldown=0;spawnIn=175;elapsed=0;jumpBuffer=0;coyoteTime=0;cameraX=0;
+  particles=[];score=0;health=3;cooldown=0;spawnIn=155;elapsed=0;jumpBuffer=0;coyoteTime=0;cameraX=0;
+  combo = 0;
+  eventIndex = 0;
+  currentEvent = null;
+  nextEvent = 180;
+  boss = null;
+  bossDefeated = false;
+  callouts = [];
+  eventBanner.hidden = true;
 }
 reset();resize();
 function hud(){
   $('#score').textContent='Счёт '+score;
+  const comboLabel = $('#combo');
+  comboLabel.hidden = combo < 2;
+  comboLabel.textContent = '×' + Math.min(combo, 6);
   $('#health').textContent='♥'.repeat(health)+'♡'.repeat(3-health);
   $('#health').setAttribute('aria-label','Жизни: '+health);
 }
@@ -256,7 +293,8 @@ function start(){
 }
 function finish(){
   state='over';clearInput();
-  $('#title').textContent='Игра окончена';
+  eventBanner.hidden = true;
+  $('#title').textContent=score >= 150 ? 'Рекорд повержен. Гриб устал.' : 'Гриб ушёл в компост';
   $('#message').textContent='Счёт '+score+' · Рекорд '+record;
   $('#play').textContent='Ещё раз';
   $('.overlay').hidden=false;$('#play').focus();
@@ -327,18 +365,162 @@ function burst(x,y,color){
     particles.push({x,y,vx:Math.cos(a)*2,vy:Math.sin(a)*2-1,life:29,color});
   }
 }
+function announce(label, color) {
+  eventBanner.hidden = false;
+  eventBanner.style.color = color;
+  eventLabel.textContent = label;
+  eventMeter.style.transform = 'scaleX(1)';
+}
+
+function addRival(x, dir, speed) {
+  enemies.push({ x, y: floor - 18, dir, speed });
+}
+
+function updateEvents() {
+  if (boss) return;
+  if (currentEvent) {
+    if (elapsed >= eventEnds) {
+      currentEvent = null;
+      eventBanner.hidden = true;
+      nextEvent = elapsed + 210;
+    } else {
+      eventMeter.style.transform = 'scaleX(' + (eventEnds - elapsed) / currentEvent.duration + ')';
+    }
+    return;
+  }
+  if (elapsed < nextEvent) return;
+  currentEvent = events[eventIndex++ % events.length];
+  eventEnds = elapsed + currentEvent.duration;
+  announce(currentEvent.label, currentEvent.color);
+  tone(330, 640, .22, 'square');
+  if (currentEvent.id === 'parade') {
+    enemies = [];
+    const dir = player.x > 240 ? 1 : -1;
+    for (let i = 0; i < 5; i++) {
+      addRival(dir === 1 ? i * 24 : 462 - i * 24, dir, 2.05);
+    }
+  }
+}
+
+function addPoints(points) {
+  score = bossDefeated ? score + points : Math.min(149, score + points);
+  if (score > record) {
+    record = score;
+    showRecord();
+    try { localStorage.setItem('gribok-best', String(record)); } catch {}
+  }
+}
+
+function say(text, x, y, color='#ffe291') {
+  callouts.push({ text, x, y, life: 56, color });
+}
+
+function summonBoss() {
+  currentEvent = null;
+  enemies = [];
+  // The fight starts from a consistent position, with room to jump over the boss.
+  player.x = 58;
+  player.y = floor - 18;
+  player.vx = 0;
+  player.vy = 0;
+  player.grounded = true;
+  player.jumpCut = false;
+  cameraX = 0;
+  coyoteTime = 0;
+  jumpBuffer = 0;
+  combo = 0;
+  health = 3;
+  cooldown = 0;
+  boss = { x: 358, y: floor - 54, dir: -1, vy: 0, wait: 38, hp: 3, guard: 0 };
+  announce('ЛИЧНЫЙ РЕКОРД  ' + '◆'.repeat(boss.hp), '#ffaccf');
+  tone(190, 62, .55, 'sawtooth');
+  hud();
+}
+
+function bounce(onto, speed) {
+  player.y = onto - 18;
+  player.vy = -speed;
+  player.grounded = false;
+  player.jumpCut = false;
+  coyoteTime = 0;
+}
+
+function takeDamage(x) {
+  if (cooldown) return;
+  health--;
+  combo = 0;
+  cooldown = 78;
+  player.vy = -5;
+  player.grounded = false;
+  player.jumpCut = false;
+  coyoteTime = 0;
+  player.x = Math.max(0, Math.min(460, player.x + (player.x < x ? -20 : 20)));
+  hud();
+  burst(player.x + 10, player.y + 8, '#ff8ea1');
+  tone(165, 75, .23, 'sawtooth');
+  if (!health) finish();
+}
+
+function updateBoss(oldBottom) {
+  if (boss.guard) boss.guard--;
+  const onFloor = boss.y >= floor - 54;
+  if (onFloor) {
+    boss.dir = player.x + 10 > boss.x + 30 ? 1 : -1;
+    if (--boss.wait <= 0) {
+      boss.vy = -7.3;
+      boss.wait = 32;
+      tone(112, 230, .16);
+    }
+  }
+  if (!onFloor || boss.vy < 0) {
+    boss.x = Math.max(0, Math.min(420, boss.x + boss.dir * 2.5));
+    boss.vy += .36;
+    boss.y = Math.min(floor - 54, boss.y + boss.vy);
+  }
+
+  if (player.x + 16 <= boss.x + 6 || player.x + 4 >= boss.x + 54 ||
+      player.y + 18 < boss.y || player.y + 4 >= boss.y + 54) return;
+  if (oldBottom <= boss.y + 8 && player.vy > 0) {
+    bounce(boss.y, 8.5);
+    if (boss.guard) return;
+    boss.guard = 22;
+    boss.hp--;
+    burst(boss.x + 30, boss.y + 10, '#ffadd4');
+    tone(190, 480, .19, 'square');
+    if (boss.hp) {
+      announce('ЛИЧНЫЙ РЕКОРД  ' + '◆'.repeat(boss.hp), '#ffaccf');
+      return;
+    }
+    say('ПЕРЕРОС СЕБЯ!', boss.x + 30, boss.y + 4);
+    boss = null;
+    bossDefeated = true;
+    addPoints(1);
+    hud();
+    announce('150! РЕКОРД ПОВЕРЖЕН', '#e0ff93');
+    currentEvent = { duration: 180 };
+    eventEnds = elapsed + currentEvent.duration;
+    spawnIn = 65;
+  } else {
+    takeDamage(boss.x + 20);
+  }
+}
+
 function update(){
   elapsed++;
   if(cooldown>0)cooldown--;
+  updateEvents();
+  const event = currentEvent?.id;
   const left=held('ArrowLeft')||held('KeyA');
   const right=held('ArrowRight')||held('KeyD');
   const direction=Number(right)-Number(left);
   if(direction)player.flip=direction<0;
-  player.vx+=(direction*2.65-player.vx)*.32;
+  const speed = event === 'turbo' ? 4.6 : 2.65 + Math.min(combo, 5) * .26;
+  player.vx+=(direction*speed-player.vx)*.32;
   player.x=Math.max(0,Math.min(460,player.x+player.vx));
   coyoteTime=player.grounded?5:Math.max(0,coyoteTime-1);
   if(jumpBuffer&&coyoteTime){
-    player.vy=-8.8;player.grounded=false;player.jumpCut=true;
+    player.vy=event === 'moon' ? -6.8 : -8.8;
+    player.grounded=false;player.jumpCut=true;
     coyoteTime=0;jumpBuffer=0;tone(240,480,.15);
   }
   const jumpHeld=jumps.some(held);
@@ -347,7 +529,7 @@ function update(){
   }
   jumpBuffer=Math.max(0,jumpBuffer-1);
   const oldBottom=player.y+18;
-  player.vy=Math.min(9,player.vy+.43);
+  player.vy=Math.min(9,player.vy+(event === 'moon' ? .22 : .43));
   player.y+=player.vy;
   player.grounded=false;
   let landing=floor;
@@ -356,42 +538,107 @@ function update(){
   }
   if(player.vy>=0&&player.y+18>=landing){
     player.y=landing-18;player.vy=0;player.grounded=true;
-  }
-  if(--spawnIn<=0){
-    if(enemies.length<5){
-      const fromLeft=(player.x>240);
-      const speed=1.02+Math.min(1.19,score*.11);
-      enemies.push({x:fromLeft?0:462,y:floor-18,dir:fromLeft?1:-1,speed});
+    const spring = event === 'rain' && landing === floor &&
+      springs.find(x => Math.abs(player.x + 10 - x) < 14);
+    if (spring) {
+      bounce(floor, 11.6);
+      burst(spring, floor-5, '#e0ff93');
+      tone(280, 790, .17, 'sine');
+    } else if (combo) {
+      combo = 0;
+      hud();
     }
-    spawnIn=Math.max(93,215-score*11);
   }
-  for(let i=enemies.length-1;i>=0;i--){
-    const enemy=enemies[i];
-    enemy.x+=enemy.dir*enemy.speed;
-    if(enemy.x<=0||enemy.x>=462){
-      enemy.x=Math.max(0,Math.min(462,enemy.x));enemy.dir*=-1;
-    }
-    if(player.x+16<=enemy.x+3||player.x+4>=enemy.x+15||
-       player.y+18<enemy.y+2||player.y+3>=enemy.y+18)continue;
-    if(player.vy>0&&oldBottom<=enemy.y+6){
-      player.y=enemy.y-18;player.vy=-6.8;player.jumpCut=false;
-      enemies.splice(i,1);score++;
-      if(score>record){
-        record=score;showRecord();
-        try{localStorage.setItem('gribok-best',String(record))}catch{}
+  if (boss) {
+    updateBoss(oldBottom);
+  } else {
+    if (--spawnIn <= 0) {
+      if (enemies.length < 6) {
+        const fromLeft = player.x > 240;
+        const runnerSpeed = 1.08 + Math.min(1.18, score * .055);
+        addRival(fromLeft ? 0 : 462, fromLeft ? 1 : -1, runnerSpeed);
+        if (enemies.length < 6 && (event === 'parade' || score >= 12)) {
+          addRival(fromLeft ? 26 : 436, fromLeft ? 1 : -1, runnerSpeed);
+        }
       }
-      hud();burst(enemy.x+9,enemy.y+8,'#ffd18a');tone(420,880,.20);
-      if(!enemies.length)spawnIn=Math.min(spawnIn,60);
-    }else if(!cooldown){
-      health--;cooldown=75;player.vy=-5;player.jumpCut=false;
-      player.x=Math.max(0,Math.min(460,player.x+(player.x<enemy.x?-20:20)));
-      hud();burst(player.x+10,player.y+8,'#ff8ea1');tone(165,75,.23,'sawtooth');
-      if(!health){finish();break}
+      spawnIn = Math.max(82, 160 - score * 2);
+    }
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const enemy = enemies[i];
+      enemy.x += enemy.dir * enemy.speed;
+      if (enemy.x <= 0 || enemy.x >= 462) {
+        enemy.x = Math.max(0, Math.min(462, enemy.x));
+        enemy.dir *= -1;
+      }
+      if (player.x + 16 <= enemy.x + 3 || player.x + 4 >= enemy.x + 15 ||
+          player.y + 18 < enemy.y + 2 || player.y + 3 >= enemy.y + 18) continue;
+      if (player.vy > 0 && oldBottom <= enemy.y + 6) {
+        bounce(enemy.y, 7.5 + Math.min(combo, 4) * .38);
+        enemies.splice(i, 1);
+        combo++;
+        const points = Math.min(combo, 6) * (event === 'parade' ? 2 : 1);
+        const previousScore = score;
+        addPoints(points);
+        if (Math.floor(score / 25) > Math.floor(previousScore / 25)) health = Math.min(3, health + 1);
+        say(combo === 3 ? 'БАТУТ! +' + (score - previousScore) : '+' + (score - previousScore),
+          enemy.x + 9, enemy.y - 4);
+        hud();
+        burst(enemy.x + 9, enemy.y + 8, currentEvent?.color ?? '#ffd18a');
+        tone(390 + combo * 65, 550 + combo * 90, .2);
+        if (!enemies.length) spawnIn = Math.min(spawnIn, 45);
+        if (score === 149 && !bossDefeated) {
+          summonBoss();
+          break;
+        }
+      } else {
+        takeDamage(enemy.x);
+        if (state === 'over') break;
+      }
     }
   }
   for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--}
   particles=particles.filter(p=>p.life>0);
+  for (const label of callouts) {
+    label.y -= .43;
+    label.life--;
+  }
+  callouts = callouts.filter(label => label.life > 0);
 }
+
+function drawEvent(time) {
+  switch (currentEvent?.id) {
+    case 'rain':
+      for (let i = 0; i < 57; i++) {
+        const x = (i * 79) % 480;
+        const y = (i * 43 + time / 4) % 219;
+        rect(x, y, 1, 6, '#b4d1ed');
+      }
+      for (const x of springs) {
+        rect(x-8, floor-5, 16, 5, '#577044');
+        rect(x-12, floor-10, 24, 5, '#d4ee75');
+        rect(x-6, floor-12, 12, 2, '#fff2b2');
+      }
+      break;
+    case 'moon':
+      rect(0, 0, 480, 220, '#41257765');
+      for (let i = 0; i < 26; i++) {
+        rect((i * 97) % 480, (i * 49) % 154, 2, 2, i % 2 ? '#efe3ff' : '#cab1fb');
+      }
+      break;
+    case 'parade':
+      for (let i = 0; i < 30; i++) {
+        rect((i * 97 + time / 32) % 480, 35 + (i * 43 + time / 18) % 145,
+          3, 2, i % 2 ? '#e0ff93' : '#ffd397');
+      }
+      break;
+    case 'turbo':
+      for (let i = 0; i < 12; i++) {
+        rect(480 - (i * 83 + time / 1.9) % 480, 48 + (i * 21) % 154, 17, 1, '#ffb3d8');
+      }
+      break;
+  }
+}
+
 function draw(time){
   const targetX=Math.max(0,Math.min(480-canvas.width,player.x+10-canvas.width/2));
   cameraX+=(targetX-cameraX)*.18;
@@ -403,6 +650,19 @@ function draw(time){
     const y=120+(i*43+Math.sin(time/1030+i)*8)%90;
     rect(x,y,i%4===0?2:1,1,i%2?'#ffd198':'#e59ec0');
   }
+  drawEvent(time);
+  if (boss) {
+    const warning = boss.y === floor - 54 && boss.wait < 14;
+    if (warning) rect(boss.x + 3, floor - 2, 54, 2, '#ff9bb8');
+    sprite(mushroom, boss.x, boss.y, boss.dir < 0, 3);
+    rect(boss.x + 19, boss.y + 39, 4, 3, '#ff566d');
+    rect(boss.x + 33, boss.y + 39, 4, 3, '#ff566d');
+    rect(boss.x + 18, boss.y + 7, 25, 12, '#211b30');
+    ctx.font = 'bold 9px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe291';
+    ctx.fillText('149', Math.round(boss.x + 30), Math.round(boss.y + 16));
+  }
   for(const enemy of enemies){
     const step=state==='playing'?[0,1,0,2][Math.floor(enemy.x/5)%4]:0;
     sprite(rivalBody,enemy.x,enemy.y-(step?1:0),enemy.dir<0);
@@ -413,6 +673,15 @@ function draw(time){
     sprite(mushroom,player.x,player.y-bob,player.flip);
   }
   for(const p of particles)rect(p.x,p.y,p.life>13?2:1,2,p.color);
+  ctx.font = 'bold 11px monospace';
+  ctx.textAlign = 'center';
+  for (const label of callouts) {
+    const screenX = Math.max(cameraX + 50, Math.min(cameraX + canvas.width - 50, label.x));
+    ctx.fillStyle = '#261d2c';
+    ctx.fillText(label.text, Math.round(screenX)+1, Math.round(label.y)+1);
+    ctx.fillStyle = label.color;
+    ctx.fillText(label.text, Math.round(screenX), Math.round(label.y));
+  }
   ctx.restore();
 }
 let previous=0, accumulated=0;
