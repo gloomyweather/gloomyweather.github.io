@@ -18,6 +18,13 @@
 
   const projects = $$(".project");
   const home = !!projects.length;
+  for (const project of projects) {
+    const title = $(".pn", project);
+    const permalink = el("a", "permalink", "#");
+    permalink.href = "#" + project.id;
+    permalink.setAttribute("aria-label", "permalink to " + title.textContent);
+    title.parentElement.append(permalink);
+  }
 
   /* theme: a circle grows from the button */
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -90,8 +97,15 @@
   const lb = el("dialog", "lb");
   lb.setAttribute("aria-label", "screenshot");
   const lbImg = el("img");
-  lb.append(lbImg);
-  lb.addEventListener("click", () => lb.close());
+  const lbTitle = el("span");
+  const lbClose = el("button", "theme", "close");
+  lbClose.type = "button";
+  lbClose.autofocus = true;
+  lbClose.addEventListener("click", () => lb.close());
+  const lbBar = el("div", "lb-bar");
+  lbBar.append(lbTitle, lbClose);
+  lb.append(lbBar, lbImg);
+  lb.addEventListener("click", e => { if (e.target === lb || e.target === lbImg) lb.close(); });
   d.body.append(lb);
   $$(".shot").forEach(img => {
     const b = el("button", "zoombtn");
@@ -99,7 +113,14 @@
     b.setAttribute("aria-label", "open screenshot full size");
     img.replaceWith(b);
     b.append(img);
-    b.addEventListener("click", () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.showModal(); });
+    b.addEventListener("click", () => {
+      img.closest("details")?.setAttribute("open", "");
+      const title = $(".pn", img.closest(".project"));
+      lbTitle.textContent = title.dataset.t || title.textContent;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lb.showModal();
+    });
   });
 
   addEventListener("gw:toast", e => toast(e.detail));
@@ -260,6 +281,24 @@
     clawdBusy = false;
   }
 
+  /* Easter egg: a little terminal with a mind of its own. */
+  function codex() {
+    if ($(".codex-mascot")) return;
+    const visitor = el("div", "codex-mascot");
+    visitor.setAttribute("role", "status");
+    const face = el("pre", "codex-face", [
+      "     ╷     ",
+      " ╭───┴───╮ ",
+      "╴│  >_   │╶",
+      " ╰─┬───┬─╯ ",
+      "   ╵   ╵   ",
+    ].join("\n"));
+    face.setAttribute("aria-hidden", "true");
+    visitor.append(face, el("span", "codex-label", "codex online. hello from the other tty."));
+    d.body.append(visitor);
+    setTimeout(() => visitor.remove(), 4800);
+  }
+
   /* command palette: ctrl+k or / */
   const pal = el("dialog", "pal");
   pal.setAttribute("aria-label", "command palette");
@@ -281,11 +320,18 @@
       const name = src.dataset.t || src.textContent, tag = $(".tagline", p).textContent, cmd = $("pre.cmd", p), shot = $(".zoombtn", p);
       const code = cmd ? cmd.textContent.trim() : "";
       c.push({ id: "go:" + name, group: "projects", label: "go to " + name, hint: String(i + 1), kw: tag, desc: tag, code, run: () => go(p) });
+      const demo = $(".tui[tabindex]", p);
+      if (demo) c.push({ id: "demo:" + p.id, search: true, label: "try " + name + " demo", hint: "demo", desc: "opens the live terminal demo", run: () => {
+        demo.closest("details")?.setAttribute("open", "");
+        demo.focus({ preventScroll: true });
+        demo.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      } });
       if (cmd) c.push({ id: "copy:" + name, search: true, label: "copy install command: " + name, hint: "copy", desc: "copies the install commands to your clipboard", code, run: () => copyText(code) });
       const app = src.origin === location.origin;
       c.push({ id: "src:" + name, search: true, label: (app ? "open app: " : "open source: ") + name, hint: app ? "app" : "github", desc: src.href.replace("https://", ""), run: () => app ? (location.href = src.href) : open(src.href, "_blank", "noopener") });
       if (shot) c.push({ id: "shot:" + name, search: true, label: "view screenshot: " + name, hint: "view", desc: "opens it full size", run: () => shot.click() });
     });
+    if (home && pin.value.trim().toLowerCase() === "codex") c.push({ id: "codex", label: "codex", hint: "run", run: codex });
     c.push({ id: "clawd", search: true, label: "say hi to clawd", hint: "hi", kw: "claude clawd mascot crab", desc: "a small visitor", run: clawd });
     c.push({ id: "theme", group: "actions", label: "switch to " + (isDark() ? "light" : "dark") + " theme", hint: "t", desc: "the page keeps your choice", run: () => toggleTheme() });
     c.push({ id: "random", group: "actions", label: "surprise me", hint: "random", kw: "random lucky", desc: "jumps to a random project", run: () => go(projects[(Math.random() * projects.length) | 0]) });
@@ -386,13 +432,31 @@
   });
   pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
 
-  /* a small joke for anyone who types sudo */
-  let typed = "";
-  addEventListener("keypress", e => {
-    if (/^(input|textarea)$/i.test(e.target.tagName)) return;
-    typed = (typed + e.key).slice(-6).toLowerCase();
-    if (typed.endsWith("sudo")) toast("nice try. you are not in the sudoers file.");
+  /* Hidden commands listen only while typing on the page itself. */
+  let typed = "", lastTyped = 0;
+  const resetTyping = () => { typed = ""; lastTyped = 0; };
+  addEventListener("blur", resetTyping);
+  d.addEventListener("focusin", resetTyping);
+  addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing ||
+        e.target.closest("input, textarea, select, [contenteditable], .tui[tabindex]") ||
+        d.querySelector("dialog[open]")) {
+      resetTyping();
+      return;
+    }
+    if (e.repeat || e.key === "Shift") return;
+    if (!/^[a-z]$/i.test(e.key)) {
+      resetTyping();
+      return;
+    }
+    if (e.timeStamp - lastTyped > 2000) resetTyping();
+    lastTyped = e.timeStamp;
+    typed = (typed + e.key.toLowerCase()).slice(-6);
+    if (home && typed.endsWith("codex")) codex();
+    else if (typed.endsWith("sudo")) toast("nice try. you are not in the sudoers file.");
     else if (typed.endsWith("clawd") || typed.endsWith("claude")) clawd();
+    else return;
+    resetTyping();
   });
 
   /* keyboard */
