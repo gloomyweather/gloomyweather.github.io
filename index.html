@@ -60,7 +60,7 @@
   <div class="featured">
     <article class="project" id="computer-use">
       <h3><span class="n">01</span><a class="pn" href="https://github.com/gloomyweather/omarchy-computer-use">computer-use</a><span class="mark rot" aria-hidden="true">⌖</span></h3>
-      <p class="tagline">screen, text and window controls for ai agents on omarchy.</p>
+      <p class="tagline">desktop tools for Codex on Omarchy and Hyprland.</p>
       <figure class="win">
         <figcaption><span>omarchy-cu</span><span>mcp + cli</span></figcaption>
         <pre class="tui feature-terminal" style="--lines:7"><code><span class="m">$ </span><span class="b">omarchy-cu find</span> \
@@ -99,15 +99,18 @@ clicked 'omarchy-gdrive' at 469 444</code></pre>
   <span class="b">find</span><span class="m"> text  </span><span class="b">click</span><span class="m">  </span><span class="b">type</span><span class="m">  </span><span class="b">key</span><span class="m">  </span><span class="b">ui</span><span class="m"> tree  </span><span class="b">launch</span><span class="m">  </span><span class="b">window</span><span class="m">  </span><span class="b">omarchy</span><span class="m">  </span><span class="b">ask</span><span class="m">  </span><span class="b">pause</span></pre>
           </figure>
           <ul>
-            <li>lets claude code, codex or any mcp agent use your desktop: screenshots, mouse, keyboard, on-screen text, windows, workspaces, apps.</li>
+            <li>the local Codex plugin adds screenshots, mouse and keyboard input, on-screen text search, and window and workspace controls.</li>
             <li>clicks things by name: ocr in english and russian, and the accessibility tree of gtk, qt and chromium apps.</li>
             <li>knows omarchy: ~400 system commands, the launcher's apps, native popups to ask you before guessing.</li>
-            <li>a frame in your theme color while the agent acts, and <code>super + ctrl + alt + p</code> stops it. no root, no ydotool.</li>
+            <li>a frame in your theme color shows when the agent acts. use <code>--keybind</code> to bind <code>super + ctrl + alt + p</code> to pause and resume input.</li>
           </ul>
-          <pre class="cmd">git clone https://github.com/gloomyweather/omarchy-computer-use \
+          <p>with Codex installed, run this on the Omarchy or Hyprland desktop you want to control.</p>
+          <pre class="cmd">git clone https://github.com/gloomyweather/omarchy-computer-use.git \
   ~/.local/share/omarchy-computer-use
-~/.local/share/omarchy-computer-use/install.sh --keybind</pre>
-          <p class="meta"><span>python · mit · 0.2.1</span><span><a href="https://github.com/gloomyweather/omarchy-computer-use">source</a></span></p>
+cd ~/.local/share/omarchy-computer-use
+./install.sh --codex</pre>
+          <p>restart Codex and open a local session to load the <code>omarchy-cu</code> tools. for Claude Code, use <code>./install.sh --claude</code>.</p>
+          <p class="meta"><span>python · mit · 0.2.2</span><span><a href="https://github.com/gloomyweather/omarchy-computer-use#install">setup guide</a><a href="https://github.com/gloomyweather/omarchy-computer-use">source</a></span></p>
         </div>
       </details>
     </article>
